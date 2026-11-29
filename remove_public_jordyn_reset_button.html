@@ -1,0 +1,3130 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>COMLEX-USA Level 1 • Studio Study Desk</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="COMLEX Desk" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '-apple-system', 'sans-serif'],
+            display: ['"Archivo Black"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background-color: #E5E7EB;
+      background-image:
+        linear-gradient(180deg, #1E3A8A 0%, #3B82F6 38%, #CBD5E1 38.2%, #E2E8F0 100%);
+      background-attachment: fixed;
+    }
+    .dark body {
+      background-color: #0B1226;
+      /* Tosh.0 Set Backdrop: Deep Starry LA Night Sky -> Wood/Stone Horizon -> Concrete Studio Floor */
+      background-image:
+        radial-gradient(1.5px 1.5px at 8% 10%, rgba(255,255,255,0.85) 50%, transparent 100%),
+        radial-gradient(1px 1px at 19% 6%, rgba(255,255,255,0.75) 50%, transparent 100%),
+        radial-gradient(2px 2px at 31% 14%, rgba(255,255,255,0.8) 50%, transparent 100%),
+        radial-gradient(1px 1px at 44% 8%, rgba(255,255,255,0.7) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 62% 11%, rgba(255,255,255,0.85) 50%, transparent 100%),
+        radial-gradient(1px 1px at 77% 5%, rgba(255,255,255,0.75) 50%, transparent 100%),
+        radial-gradient(2px 2px at 91% 13%, rgba(255,255,255,0.8) 50%, transparent 100%),
+        radial-gradient(circle at 22% 52%, rgba(245, 158, 11, 0.14) 0%, transparent 34%),
+        radial-gradient(circle at 82% 52%, rgba(148, 163, 184, 0.14) 0%, transparent 36%),
+        linear-gradient(180deg, #091336 0%, #142B6F 34%, #1E3A8A 46%, #1C1917 46.3%, #18181B 100%);
+      background-attachment: fixed;
+    }
+    /* Stacked Stone & Warm Wood Slat Studio Trim */
+    .wood-slat-bar {
+      background: repeating-linear-gradient(
+        180deg,
+        #7C3A18 0px,
+        #9A4B22 8px,
+        #5C280E 11px,
+        #220D04 12px,
+        #220D04 15px
+      );
+      box-shadow: inset 0 12px 24px rgba(0, 0, 0, 0.45);
+    }
+    .stone-wall-surface {
+      background-color: #6B6862;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(24, 24, 27, 0.55) 0px,
+          rgba(24, 24, 27, 0.55) 2px,
+          rgba(168, 162, 158, 0.22) 2px,
+          rgba(120, 113, 108, 0.18) 12px,
+          rgba(41, 37, 36, 0.45) 12px,
+          rgba(41, 37, 36, 0.45) 14px,
+          rgba(214, 211, 209, 0.16) 14px,
+          rgba(87, 83, 78, 0.24) 24px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(24, 24, 27, 0.5) 0px,
+          rgba(24, 24, 27, 0.5) 2px,
+          transparent 2px,
+          transparent 54px
+        ),
+        linear-gradient(180deg, #78716C 0%, #57534E 55%, #3F3B37 100%);
+    }
+    .concrete-floor {
+      background:
+        radial-gradient(ellipse 35% 65% at 32% 0%, rgba(251, 191, 36, 0.16) 0%, transparent 75%),
+        radial-gradient(ellipse 35% 65% at 72% 0%, rgba(226, 232, 240, 0.15) 0%, transparent 75%),
+        linear-gradient(180deg, #292524 0%, #1C1917 35%, #121110 100%);
+    }
+    /* Tosh.0 Floating Glossy TV Monitor Card */
+    .studio-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 3px solid #18181B;
+      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.35);
+    }
+    .dark .studio-card {
+      background: linear-gradient(165deg, rgba(42, 45, 52, 0.86) 0%, rgba(20, 22, 27, 0.89) 100%);
+      border: 3px solid #09090B;
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.14),
+        0 24px 50px -12px rgba(0, 0, 0, 0.85);
+    }
+    /* Glossy Monitor Top Header */
+    .broadcast-bar {
+      background: linear-gradient(180deg, #3F3F46 0%, #27272A 52%, #18181B 100%);
+      border-bottom: 2px solid #EF4444;
+    }
+    .studio-btn {
+      transition: transform 0.12s ease, filter 0.12s ease, background-color 0.15s ease;
+    }
+    .studio-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .studio-btn:active {
+      transform: translateY(0px);
+    }
+    /* Signature Tosh.0 Red & Glossy White Accent Button */
+    .neon-green-btn {
+      background: linear-gradient(180deg, #F87171 0%, #DC2626 100%);
+      color: #FFFFFF;
+      border: 1.5px solid #7F1D1D;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+    }
+    .task-done span {
+      text-decoration: line-through;
+      opacity: 0.45;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-zinc-900 dark:text-zinc-100 transition-colors duration-300 selection:bg-red-500 selection:text-white relative overflow-x-hidden">
+
+  <!-- Full-Screen Tosh.0 Rooftop/Patio Set Backdrop (Starry LA Night Sky + Palms + Wood Slats + Stacked Stone Wall + Concrete Floor) -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden hidden dark:block select-none" aria-hidden="true">
+    <!-- Top 44%: Deep Starry LA Night Sky + Multiple Distinct Palm Trees -->
+    <div class="relative w-full h-[44vh] bg-gradient-to-b from-[#071133] via-[#10266B] to-[#1D4ED8]/80 overflow-hidden">
+      <!-- Crisp Night Stars -->
+      <span class="absolute top-[12%] left-[8%] w-1 h-1 rounded-full bg-white/90"></span>
+      <span class="absolute top-[22%] left-[19%] w-1.5 h-1.5 rounded-full bg-white/80"></span>
+      <span class="absolute top-[9%] left-[34%] w-1 h-1 rounded-full bg-white/90"></span>
+      <span class="absolute top-[18%] left-[48%] w-1.5 h-1.5 rounded-full bg-sky-100/85"></span>
+      <span class="absolute top-[11%] left-[63%] w-1 h-1 rounded-full bg-white/90"></span>
+      <span class="absolute top-[24%] left-[76%] w-1.5 h-1.5 rounded-full bg-white/80"></span>
+      <span class="absolute top-[14%] left-[89%] w-1 h-1 rounded-full bg-white/90"></span>
+      <span class="absolute top-[30%] left-[27%] w-1 h-1 rounded-full bg-white/70"></span>
+      <span class="absolute top-[28%] left-[56%] w-1 h-1 rounded-full bg-white/70"></span>
+      <span class="absolute top-[32%] left-[84%] w-1 h-1 rounded-full bg-white/75"></span>
+
+      <!-- Left Large Palm Tree Silhouette -->
+      <svg class="absolute -left-4 sm:left-4 -bottom-2 w-48 sm:w-72 h-56 sm:h-72 text-[#04091E]" viewBox="0 0 240 240" fill="currentColor">
+        <path d="M112 240 C115 175, 106 125, 90 78 L100 76 C117 122, 126 175, 124 240 Z" />
+        <path d="M92 80 C60 54, 24 62, 4 86 C28 74, 58 72, 88 86 Z" />
+        <path d="M94 77 C66 38, 30 32, 8 46 C34 44, 62 52, 90 82 Z" />
+        <path d="M96 76 C86 32, 56 10, 30 14 C56 22, 78 42, 93 78 Z" />
+        <path d="M98 77 C116 36, 150 22, 176 34 C150 34, 122 48, 100 80 Z" />
+        <path d="M99 80 C132 56, 166 60, 186 82 C160 70, 130 70, 101 86 Z" />
+        <path d="M95 82 C74 96, 52 116, 42 138 C58 120, 76 102, 94 88 Z" />
+        <path d="M98 83 C118 98, 136 118, 144 138 C130 120, 114 102, 99 88 Z" />
+      </svg>
+
+      <!-- Mid-Left Secondary Palm Tree -->
+      <svg class="absolute left-[22%] -bottom-2 w-32 sm:w-44 h-40 sm:h-52 text-[#060E2B]/90" viewBox="0 0 200 220" fill="currentColor">
+        <path d="M96 220 C98 168, 92 126, 82 88 L89 86 C100 124, 106 168, 105 220 Z" />
+        <path d="M84 88 C58 68, 30 74, 14 92 C34 82, 58 80, 81 92 Z" />
+        <path d="M85 86 C64 54, 36 48, 18 60 C38 58, 60 66, 83 90 Z" />
+        <path d="M87 86 C104 54, 132 44, 154 54 C132 54, 108 66, 89 89 Z" />
+        <path d="M88 88 C114 68, 142 72, 158 90 C138 80, 114 80, 89 92 Z" />
+      </svg>
+
+      <!-- Mid-Right Secondary Palm Tree -->
+      <svg class="absolute right-[20%] -bottom-2 w-32 sm:w-44 h-40 sm:h-52 text-[#060E2B]/90" viewBox="0 0 200 220" fill="currentColor">
+        <path d="M104 220 C102 168, 108 126, 118 88 L111 86 C100 124, 94 168, 95 220 Z" />
+        <path d="M114 88 C88 68, 60 74, 44 92 C64 82, 88 80, 111 92 Z" />
+        <path d="M115 86 C96 54, 68 48, 50 60 C70 58, 92 66, 113 90 Z" />
+        <path d="M117 86 C134 54, 162 44, 184 54 C162 54, 138 66, 119 89 Z" />
+        <path d="M118 88 C144 68, 172 72, 188 90 C168 80, 144 80, 119 92 Z" />
+      </svg>
+
+      <!-- Right Large Palm Tree Silhouette -->
+      <svg class="absolute -right-4 sm:right-4 -bottom-2 w-48 sm:w-72 h-56 sm:h-72 text-[#04091E]" viewBox="0 0 240 240" fill="currentColor">
+        <path d="M128 240 C125 175, 134 125, 150 78 L140 76 C123 122, 114 175, 116 240 Z" />
+        <path d="M144 80 C112 54, 76 62, 56 86 C80 74, 110 72, 140 86 Z" />
+        <path d="M145 77 C118 38, 82 32, 60 46 C86 44, 114 52, 142 82 Z" />
+        <path d="M146 76 C156 32, 186 10, 212 14 C186 22, 164 42, 149 78 Z" />
+        <path d="M148 77 C166 36, 200 22, 226 34 C200 34, 172 48, 150 80 Z" />
+        <path d="M149 80 C182 56, 216 60, 236 82 C210 70, 180 70, 151 86 Z" />
+        <path d="M145 82 C124 96, 102 116, 92 138 C108 120, 126 102, 144 88 Z" />
+      </svg>
+    </div>
+
+    <!-- Middle 30%: Left Warm Horizontal Wood-Slat Wall (with Glowing tosh.0 Logo) + Right Stacked Stone Ledge Wall -->
+    <div class="relative w-full h-[30vh] grid grid-cols-12 border-t-2 border-zinc-950 shadow-2xl">
+      <!-- Left 5 Columns: Horizontal Warm Wood Slats + Backlit tosh.0 Wall Sign -->
+      <div class="col-span-5 wood-slat-bar relative flex items-end justify-start pl-4 sm:pl-10 pb-4 border-r-4 border-zinc-950 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-amber-500/10 via-transparent to-black/40"></div>
+        <div class="relative font-display text-3xl sm:text-5xl tracking-tighter text-white/30 flex items-baseline">
+          <span>tosh</span><span class="inline-block w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 bg-red-500/55 mx-0.5"></span><span>0</span>
+        </div>
+      </div>
+
+      <!-- Right 7 Columns: Stacked Gray Stone Wall with Stone Capstone Ledge -->
+      <div class="col-span-7 stone-wall-surface relative flex flex-col justify-between overflow-hidden">
+        <!-- Top Stone Ledge Cap -->
+        <div class="h-3.5 w-full bg-gradient-to-b from-stone-400 to-stone-600 border-b-2 border-stone-900 shadow-md"></div>
+        <!-- Uplight Glows Along Bottom of Stone Wall -->
+        <div class="w-full h-16 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end justify-around px-8 pb-1">
+          <div class="w-4 h-3 bg-zinc-950 rounded-t-sm border-t border-zinc-600 shadow-[0_-12px_28px_rgba(255,255,255,0.35)]"></div>
+          <div class="w-4 h-3 bg-zinc-950 rounded-t-sm border-t border-zinc-600 shadow-[0_-12px_28px_rgba(255,255,255,0.35)]"></div>
+          <div class="w-4 h-3 bg-zinc-950 rounded-t-sm border-t border-zinc-600 shadow-[0_-12px_28px_rgba(255,255,255,0.35)]"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom 26%: Concrete Patio Floor with Warm & Cool Studio Uplights -->
+    <div class="w-full h-[26vh] concrete-floor border-t-2 border-zinc-950"></div>
+  </div>
+
+  <!-- Tosh.0 Broadcast Monitor Top Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#1B1D23]/95 backdrop-blur-xl border-b-2 border-zinc-950 dark:border-red-500/80 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Left: Signature Tosh.0 Bold White + Red Dot Logo Badge & Clickable Login.0 Button -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="user-avatar-badge" type="button" class="studio-btn px-2.5 h-10 rounded-lg bg-gradient-to-b from-zinc-700 to-zinc-950 text-white font-display text-sm tracking-tighter flex items-center justify-center border-2 border-zinc-950 shadow-inner shrink-0 cursor-pointer" title="Log in or create account">
+          <span>JO</span><span class="inline-block w-1.5 h-1.5 bg-red-500 ml-0.5 mb-1"></span>
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <button id="desk-owner-title" type="button" class="studio-btn text-sm sm:text-base font-display tracking-tight truncate text-zinc-950 dark:text-white flex items-center cursor-pointer hover:opacity-85" title="Click to log in or create your personalized study desk">
+              <span>login</span><span class="inline-block w-2 h-2 bg-red-500 mx-0.5"></span><span class="text-zinc-500 dark:text-zinc-300">0</span>
+            </button>
+            <span id="desk-tactic-badge" class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-mono font-bold bg-zinc-200 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-700">
+              Tap login▪0 to personalize
+            </span>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <span>COMLEX-USA Level 1</span>
+            <span>•</span>
+            <span id="sync-status-label" class="font-semibold text-zinc-500 dark:text-zinc-400">LMU-DCOM OMS-2</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Monitor Tab Switcher -->
+      <nav class="no-print hidden sm:flex items-center p-1 rounded-xl bg-zinc-200/90 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700">
+        <button data-tab="desk" class="main-tab-btn px-4 py-1.5 rounded-lg text-xs font-bold neon-green-btn shadow-2xs transition-all cursor-pointer">
+          Study Desk
+        </button>
+        <button data-tab="decks" class="main-tab-btn px-4 py-1.5 rounded-lg text-xs font-bold text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-all cursor-pointer">
+          Quizlet &amp; Stats
+        </button>
+      </nav>
+
+      <!-- Right: Studio Action Controls -->
+      <div class="no-print flex items-center gap-2">
+        <button id="open-ai-assistant-btn" class="studio-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl neon-green-btn text-xs font-bold cursor-pointer" title="Update calendar with AI">
+          <span>⚡</span>
+          <span class="hidden sm:inline">Ask AI</span>
+        </button>
+
+        <button id="open-osce-btn" class="studio-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-xs font-bold cursor-pointer" title="Add OSCE, Lab, or Schedule">
+          <span>+ OSCE / Lab</span>
+        </button>
+
+        <button id="theme-toggle-btn" class="studio-btn p-2 rounded-xl bg-zinc-200 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-700 cursor-pointer" title="Toggle Studio Night / Day">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile View Switcher -->
+    <div class="no-print sm:hidden px-4 pb-2.5 flex items-center gap-2">
+      <button data-tab="desk" class="main-tab-btn flex-1 py-1.5 rounded-lg text-xs font-bold neon-green-btn">
+        Study Desk
+      </button>
+      <button data-tab="decks" class="main-tab-btn flex-1 py-1.5 rounded-lg text-xs font-bold bg-zinc-200 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200">
+        Quizlet &amp; Stats
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN VIEW 1: STUDIO STUDY DESK -->
+  <main id="view-desk" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Top Month Pills & Broadcast Countdown Strip -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+        <button data-month="2026-12" class="month-pill studio-btn px-3.5 py-1.5 rounded-xl text-xs font-bold neon-green-btn cursor-pointer">Dec ’26</button>
+        <button data-month="2027-01" class="month-pill studio-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/95 dark:bg-zinc-900/90 text-zinc-800 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-700 cursor-pointer">Jan</button>
+        <button data-month="2027-02" class="month-pill studio-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/95 dark:bg-zinc-900/90 text-zinc-800 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-700 cursor-pointer">Feb</button>
+        <button data-month="2027-03" class="month-pill studio-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/95 dark:bg-zinc-900/90 text-zinc-800 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-700 cursor-pointer">Mar</button>
+        <button data-month="2027-04" class="month-pill studio-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/95 dark:bg-zinc-900/90 text-zinc-800 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-700 cursor-pointer">Apr</button>
+        <button data-month="2027-05" class="month-pill studio-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/95 dark:bg-zinc-900/90 text-zinc-800 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-700 cursor-pointer">May</button>
+        <button data-month="2027-06" class="month-pill studio-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/95 dark:bg-zinc-900/90 text-zinc-800 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-700 cursor-pointer">Jun</button>
+      </div>
+
+      <!-- Quick Jump Milestones + Board Countdown -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="selectAndOpenDate('2026-12-17')" class="studio-btn px-3 py-1 rounded-lg text-[11px] font-bold bg-amber-950/80 text-amber-200 border border-amber-500/50 cursor-pointer">
+          12/17 Rem. Exam 1
+        </button>
+        <button onclick="selectAndOpenDate('2027-04-21')" class="studio-btn px-3 py-1 rounded-lg text-[11px] font-bold bg-blue-950/80 text-sky-200 border border-sky-400/50 cursor-pointer">
+          4/21 Dedicated
+        </button>
+        <button onclick="selectAndOpenDate('2027-05-24')" class="studio-btn px-3 py-1 rounded-lg text-[11px] font-bold bg-zinc-900/90 text-white border border-zinc-600 cursor-pointer">
+          5/24 Benchmark (450+)
+        </button>
+        <div id="boards-countdown-pill" class="px-3.5 py-1 rounded-lg text-xs font-mono font-bold bg-zinc-950 text-white border-2 border-red-500 shadow-sm">
+          6/23 BOARDS: 206D
+        </div>
+      </div>
+    </div>
+
+    <!-- Split Studio Monitors: Left Glossy TV Screen Calendar + Right Daily Breakdown -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left 7 Columns: Tosh.0 Studio Wall Monitor -->
+      <section class="lg:col-span-7 studio-card rounded-2xl overflow-hidden">
+        <div class="broadcast-bar px-4 py-2.5 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="font-display text-xs tracking-tight text-white flex items-center">
+              <span>schedule</span><span class="inline-block w-1.5 h-1.5 bg-red-500 mx-0.5"></span><span class="text-zinc-300">0</span>
+            </span>
+            <span class="font-mono text-[10px] text-zinc-400">// 2026–2027</span>
+          </div>
+          <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold text-red-400">
+            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>ON AIR
+          </span>
+        </div>
+
+        <div class="p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-5">
+            <div>
+              <h2 id="calendar-month-title" class="text-xl sm:text-2xl font-display tracking-tight text-zinc-950 dark:text-white">
+                December 2026
+              </h2>
+              <p id="calendar-month-subtitle" class="text-xs font-medium text-zinc-500 dark:text-zinc-300 mt-0.5">
+                Finals, Remediation Exam 1 &amp; Early First Aid / Quizlet Prep
+              </p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="prev-month-btn" class="studio-btn p-2 rounded-xl bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-zinc-900 dark:text-white border border-zinc-300 dark:border-zinc-700 cursor-pointer" aria-label="Previous month">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button id="next-month-btn" class="studio-btn p-2 rounded-xl bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-zinc-900 dark:text-white border border-zinc-300 dark:border-zinc-700 cursor-pointer" aria-label="Next month">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Weekday Headers -->
+          <div class="grid grid-cols-7 text-center font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-300 pb-2.5">
+            <div>Sun</div>
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+          </div>
+
+          <!-- Calendar Grid -->
+          <div id="dot-calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+
+          <!-- Broadcast Color Legend -->
+          <div class="mt-5 pt-4 border-t border-zinc-200 dark:border-zinc-700/80 flex flex-wrap items-center justify-between gap-3 text-[11px] font-semibold text-zinc-600 dark:text-zinc-300">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>Lecture</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>First Aid</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-violet-400"></span>Quizlet</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>QBank</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>Crunch</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>Exam/OSCE</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-white border border-zinc-400"></span>Milestone</span>
+            </div>
+            <span class="font-mono text-red-600 dark:text-red-400">Select a date</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right 5 Columns: Daily Breakdown Monitor -->
+      <aside class="lg:col-span-5 studio-card rounded-2xl overflow-hidden">
+        <div class="broadcast-bar px-4 py-2.5 flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <span class="font-display text-xs tracking-tight text-white flex items-center">
+              <span>breakdown</span><span class="inline-block w-1.5 h-1.5 bg-red-500 mx-0.5"></span><span class="text-zinc-300">0</span>
+            </span>
+          </div>
+          <span id="selected-progress-badge" class="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-bold bg-red-600 text-white">
+            0/2 DONE
+          </span>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="selected-phase-pill" class="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-bold bg-red-500/15 text-red-700 dark:text-red-300 border border-red-500/40">
+                Fall Finals
+              </span>
+              <span id="selected-date-label" class="text-xs font-semibold text-zinc-500 dark:text-zinc-300">
+                Tuesday, Dec 1, 2026
+              </span>
+            </div>
+            <h2 id="selected-day-title" class="text-lg sm:text-xl font-bold tracking-tight mt-1.5 text-zinc-950 dark:text-white">
+              Respiratory F26 Final Exam
+            </h2>
+          </div>
+
+          <!-- Interactive Daily Checklist -->
+          <div id="game-plan-tasks" class="space-y-2.5"></div>
+
+          <!-- Inline Quick To-Do Adder -->
+          <form id="inline-add-todo-form" class="flex items-center gap-2 pt-1">
+            <input id="inline-todo-input" type="text" placeholder="Add a to-do for this day..." class="flex-1 px-3.5 py-2 text-xs font-medium rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-red-500 focus:outline-none transition-all" />
+            <select id="inline-todo-type" class="px-2.5 py-2 text-xs font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:outline-none">
+              <option value="content">First Aid</option>
+              <option value="quizlet">Quizlet</option>
+              <option value="qbank">QBank</option>
+              <option value="osce">OSCE/Lab</option>
+            </select>
+            <button type="submit" class="studio-btn px-4 py-2 rounded-xl neon-green-btn text-xs font-bold cursor-pointer">
+              + Add
+            </button>
+          </form>
+
+          <!-- Direct Quick-Launch Resource Links -->
+          <div class="pt-3 border-t border-zinc-200 dark:border-zinc-700/80">
+            <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
+              Quick Launch Study Portals
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <a href="https://app.truelearn.com" target="_blank" rel="noopener noreferrer" class="studio-btn py-2 px-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-700 dark:text-sky-300 text-xs font-bold text-center">
+                TrueLearn ↗
+              </a>
+              <a href="https://apps.uworld.com" target="_blank" rel="noopener noreferrer" class="studio-btn py-2 px-2.5 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/40 text-blue-700 dark:text-blue-300 text-xs font-bold text-center">
+                UWorld ↗
+              </a>
+              <a href="https://quizlet.com/latest" target="_blank" rel="noopener noreferrer" class="studio-btn py-2 px-2.5 rounded-xl bg-violet-500/15 hover:bg-violet-500/25 border border-violet-500/40 text-violet-700 dark:text-violet-300 text-xs font-bold text-center">
+                Quizlet ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Daily Flow & Study Tactic -->
+          <div class="pt-3 border-t border-zinc-200 dark:border-zinc-700/80 space-y-2.5">
+            <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+              Daily Flow
+            </div>
+            <div id="game-plan-flow" class="space-y-2"></div>
+            <div id="personal-tactic-summary" class="p-3 rounded-xl bg-zinc-100/90 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-300">
+              Finish First Aid &amp; all 7 Quizlet decks first (4/22–5/4), then switch to 80–120 timed TrueLearn/UWorld Qs/day starting 5/5—with custom focus buffers before every exam.
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- MAIN VIEW 2: QUIZLET DECKS, STATS & TOOLS -->
+  <main id="view-decks" class="hidden relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- Top Progress Stats Strip -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="studio-card rounded-2xl p-5">
+        <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Spring BSOPC PQ Weeks</div>
+        <div class="mt-2 flex items-baseline gap-1.5 font-display text-2xl text-zinc-950 dark:text-white">
+          <span id="stat-spring-pq-done">0</span>
+          <span class="text-sm font-mono text-zinc-400">/ <span id="stat-spring-pq-total">14</span></span>
+        </div>
+      </div>
+
+      <div class="studio-card rounded-2xl p-5">
+        <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Dedicated QBank Volume</div>
+        <div class="mt-2 flex items-baseline gap-1.5 font-display text-2xl text-sky-600 dark:text-sky-400">
+          <span id="stat-ded-q-done">0</span>
+          <span class="text-sm font-mono text-zinc-400">/ <span id="stat-ded-q-total">1,760</span> Qs</span>
+        </div>
+      </div>
+
+      <div class="studio-card rounded-2xl p-5">
+        <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Quizlet Mastery Pace</div>
+        <div class="mt-2 flex items-baseline gap-1.5 font-display text-2xl text-violet-600 dark:text-violet-400">
+          <span id="stat-quizlet-cards">0</span>
+          <span class="text-sm font-mono text-zinc-400">/ 3,706 cards</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Master Quizlet Decks Catalog -->
+      <section class="lg:col-span-7 studio-card rounded-2xl overflow-hidden">
+        <div class="broadcast-bar px-5 py-3 flex items-center justify-between">
+          <h2 class="font-mono text-xs font-bold text-white">7 MASTER QUIZLET DECKS <span class="text-red-500">■</span></h2>
+          <button type="button" onclick="openDeckLinksModal()" class="studio-btn px-3 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] font-bold text-white cursor-pointer">
+            Edit URLs
+          </button>
+        </div>
+        <div id="master-decks-list" class="p-5 space-y-2.5 text-xs"></div>
+      </section>
+
+      <!-- Custom OSCEs, Settings & Backup Tools -->
+      <section class="lg:col-span-5 studio-card rounded-2xl overflow-hidden">
+        <div class="broadcast-bar px-5 py-3 flex items-center justify-between">
+          <h2 class="font-mono text-xs font-bold text-white">SETTINGS, EXPORTS &amp; EVENTS <span class="text-red-500">■</span></h2>
+        </div>
+        <div class="p-5 space-y-5 text-xs">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <label for="weekly-pq-goal-input" class="font-bold">Weekly Spring BSOPC PQ Goal</label>
+              <input id="weekly-pq-goal-input" type="number" min="10" max="500" value="75" class="w-20 px-2.5 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 font-mono font-bold text-center" />
+            </div>
+            <label class="flex items-center gap-2.5 font-semibold cursor-pointer">
+              <input id="hide-tbd-osce-checkbox" type="checkbox" class="w-4 h-4 rounded-sm text-red-500" />
+              <span>Hide tentative OSCE window placeholders</span>
+            </label>
+          </div>
+
+          <div class="pt-4 border-t border-zinc-200 dark:border-zinc-800 space-y-2.5">
+            <div class="font-mono text-[10px] font-bold uppercase text-zinc-500 dark:text-zinc-400">Custom OSCEs &amp; Labs</div>
+            <div id="custom-osce-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
+          </div>
+
+          <div class="pt-4 border-t border-zinc-200 dark:border-zinc-800 space-y-2">
+            <div class="font-mono text-[10px] font-bold uppercase text-zinc-500 dark:text-zinc-400">Device &amp; Calendar Tools</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="openInstallModal()" class="studio-btn py-2 px-3 rounded-xl neon-green-btn font-bold cursor-pointer">
+                Install Mac / iPad
+              </button>
+              <button id="export-ics-btn" type="button" class="studio-btn py-2 px-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-bold cursor-pointer">
+                Export .ICS
+              </button>
+              <button id="export-json-btn" type="button" class="studio-btn py-2 px-3 rounded-xl bg-zinc-200 dark:bg-zinc-800 font-bold cursor-pointer">
+                Export JSON
+              </button>
+              <label class="studio-btn py-2 px-3 rounded-xl bg-zinc-200 dark:bg-zinc-800 font-bold text-center cursor-pointer">
+                Import JSON
+                <input id="import-json-input" type="file" accept=".json" class="hidden" />
+              </label>
+            </div>
+            <button id="reset-progress-btn" type="button" class="studio-btn w-full py-2 px-3 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30 font-bold cursor-pointer">
+              Reset Checkmarks &amp; Restore Hidden Tasks
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- MODAL 1: ACCOUNT LOGIN, SIGN UP & MACBOOK <-> IPAD CLOUD SYNC -->
+  <div id="sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="sync-modal-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-xs"></div>
+    <div class="relative studio-card w-full max-w-md rounded-2xl overflow-hidden z-10 max-h-[92vh] flex flex-col">
+      <div class="broadcast-bar px-5 py-3 flex items-center justify-between">
+        <h2 class="font-mono text-xs font-bold text-white">ACCOUNT LOGIN &amp; SYNC <span class="text-red-500">■</span></h2>
+        <button onclick="closeSyncModal()" class="w-7 h-7 rounded-lg bg-zinc-800 text-zinc-200 font-bold hover:text-white cursor-pointer">✕</button>
+      </div>
+
+      <!-- Mode Switcher: Log In vs. Create Account vs. Edit My Plan -->
+      <div class="px-6 pt-4 pb-1">
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-zinc-200 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700">
+          <button type="button" data-auth-mode="edit" class="auth-mode-btn py-1.5 rounded-lg text-[11px] font-bold neon-green-btn cursor-pointer">
+            My Account
+          </button>
+          <button type="button" data-auth-mode="login" class="auth-mode-btn py-1.5 rounded-lg text-[11px] font-bold text-zinc-600 dark:text-zinc-300 cursor-pointer">
+            Log In
+          </button>
+          <button type="button" data-auth-mode="signup" class="auth-mode-btn py-1.5 rounded-lg text-[11px] font-bold text-zinc-600 dark:text-zinc-300 cursor-pointer">
+            + Create Account
+          </button>
+        </div>
+      </div>
+
+      <!-- PANEL A: LOG IN TO EXISTING ACCOUNT -->
+      <form id="account-login-form" class="hidden p-6 pt-4 overflow-y-auto space-y-4">
+        <div class="p-3 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-[11px] leading-relaxed">
+          Log in with your <strong>Username / Sync Handle</strong> and optional <strong>4-digit PIN</strong> to load your personal calendar on this device.
+        </div>
+
+        <div id="saved-accounts-section" class="space-y-1.5">
+          <div class="font-mono text-[10px] font-bold uppercase text-zinc-500 dark:text-zinc-400">Quick Switch Saved Profiles</div>
+          <div id="saved-accounts-list" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] font-bold uppercase mb-1">Username / Sync Handle</label>
+          <input id="login-handle-input" type="text" required autocomplete="off" placeholder="Enter username / sync handle" class="w-full px-3.5 py-2 text-xs font-mono font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-red-500 focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] font-bold uppercase mb-1">4-Digit PIN (If Set)</label>
+          <input id="login-pin-input" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="Enter PIN (if set)" class="w-full px-3.5 py-2 text-xs font-mono font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-red-500 focus:outline-none" />
+        </div>
+
+        <div id="login-error-msg" class="hidden p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-600 dark:text-rose-300 text-xs font-semibold"></div>
+
+        <div class="flex items-center justify-end pt-1">
+          <button type="submit" id="login-submit-btn" class="studio-btn px-5 py-2 rounded-xl neon-green-btn text-xs font-bold cursor-pointer">
+            Log In →
+          </button>
+        </div>
+      </form>
+
+      <!-- PANEL B: CREATE NEW ACCOUNT -->
+      <form id="account-signup-form" class="hidden p-6 pt-4 overflow-y-auto space-y-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Your First Name</label>
+            <input id="signup-name-input" type="text" required placeholder="e.g., Alex" class="w-full px-3.5 py-2 text-xs font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-red-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">4-Digit PIN (Optional)</label>
+            <input id="signup-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="e.g., 1234" class="w-full px-3.5 py-2 text-xs font-mono font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-red-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] font-bold uppercase mb-1">Choose Username / Sync Handle</label>
+          <div class="flex gap-2">
+            <input id="signup-handle-input" type="text" required placeholder="e.g., alex-comlex-2027" class="flex-1 px-3.5 py-2 text-xs font-mono font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-red-500 focus:outline-none" />
+            <button type="button" id="generate-friend-key-btn" class="studio-btn px-3 py-2 rounded-xl bg-zinc-200 dark:bg-zinc-800 text-[11px] font-bold cursor-pointer">
+              Auto
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Start Month</label>
+            <select id="signup-start-month" class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:outline-none">
+              <option value="2027-01" selected>January 2027</option>
+              <option value="2026-12">December 2026</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Exam Crunch Days</label>
+            <select id="signup-crunch-days" class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:outline-none">
+              <option value="3" selected>3 Days Before Exam</option>
+              <option value="2">2 Days Before Exam</option>
+              <option value="1">1 Day Before Exam</option>
+              <option value="0">0 Days (No Crunch)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Booked Board Date</label>
+            <input id="signup-board-date" type="date" value="2027-06-23" class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Study Tactic</label>
+            <select id="signup-tactic-select" class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:outline-none">
+              <option value="content-first">Content-First + Quizlet</option>
+              <option value="integrated-qbank">Integrated QBank + Cards</option>
+              <option value="visual-video">Visual (Sketchy / Pathoma)</option>
+              <option value="high-volume-pq">High-Volume Timed PQs</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="signup-error-msg" class="hidden p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-600 dark:text-rose-300 text-xs font-semibold"></div>
+
+        <button type="submit" id="signup-submit-btn" class="studio-btn w-full py-2.5 rounded-xl neon-green-btn text-xs font-bold cursor-pointer">
+          Create My Study Account &amp; Start
+        </button>
+      </form>
+
+      <!-- PANEL C: EDIT CURRENTLY SIGNED-IN ACCOUNT & SYNC SETTINGS -->
+      <form id="sync-key-form" class="p-6 pt-4 overflow-y-auto space-y-4">
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700">
+          <div>
+            <div class="font-mono text-[10px] font-bold uppercase opacity-60">Signed In As</div>
+            <div id="active-account-summary" class="text-xs font-bold">Not signed in</div>
+          </div>
+          <button type="button" id="logout-switch-btn" class="studio-btn px-3 py-1.5 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-[11px] font-bold cursor-pointer">
+            Log Out
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">First Name</label>
+            <input id="profile-name-input" type="text" required placeholder="Your first name" class="w-full px-3.5 py-2 text-xs font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-red-500 focus:outline-none" />
+            <p class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1">Changes the top-left header name (e.g., <strong>jordyn▪0</strong> or <strong>jason▪0</strong>).</p>
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Username / Sync Handle</label>
+            <input id="sync-key-input" type="text" required placeholder="your-sync-handle" class="w-full px-3.5 py-2 text-xs font-mono font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-red-500 focus:outline-none" />
+            <p class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1">Your login ID—type this same handle on your MacBook &amp; iPad to keep progress synced.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Start Month</label>
+            <select id="profile-start-month" class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:outline-none">
+              <option value="2026-12">December 2026</option>
+              <option value="2027-01">January 2027</option>
+            </select>
+            <p class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1">Which month the calendar jumps to when you open the desk.</p>
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Exam Crunch Days</label>
+            <select id="profile-crunch-days" class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:outline-none">
+              <option value="3">3 Days Before Exam</option>
+              <option value="2">2 Days Before Exam</option>
+              <option value="1">1 Day Before Exam</option>
+              <option value="0">0 Days (No Crunch)</option>
+            </select>
+            <p class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1">How many days before each block exam to add an “Exam Crunch” focus tag.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Booked Board Date</label>
+            <input id="profile-board-date" type="date" value="2027-06-23" class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:outline-none" />
+            <p class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1">Updates the live “BOARDS: __D” countdown pill at the top right.</p>
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Account PIN (Optional)</label>
+            <input id="profile-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="Optional PIN" class="w-full px-3 py-2 text-xs font-mono font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-red-500 focus:outline-none" />
+            <p class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1">Optional passcode if you don't want others logging into your handle.</p>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] font-bold uppercase mb-1">Study Tactic</label>
+          <select id="profile-tactic-select" class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:outline-none">
+            <option value="content-first">Content-First + Quizlet</option>
+            <option value="integrated-qbank">Integrated QBank + Cards</option>
+            <option value="visual-video">Visual (Sketchy / Pathoma)</option>
+            <option value="high-volume-pq">High-Volume Timed PQs</option>
+          </select>
+          <p class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1">Updates your study approach label and summary note in the right-hand Breakdown panel.</p>
+        </div>
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Username / Sync Handle</label>
+            <input id="sync-key-input" type="text" required value="jordyn-comlex-2027" class="w-full px-3.5 py-2 text-xs font-mono font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-red-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Start Month</label>
+            <select id="profile-start-month" class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:outline-none">
+              <option value="2026-12">December 2026</option>
+              <option value="2027-01">January 2027</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Exam Crunch Days</label>
+            <select id="profile-crunch-days" class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:outline-none">
+              <option value="3">3 Days Before Exam</option>
+              <option value="2">2 Days Before Exam</option>
+              <option value="1">1 Day Before Exam</option>
+              <option value="0">0 Days (No Crunch)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Booked Board Date</label>
+            <input id="profile-board-date" type="date" value="2027-06-23" class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Account PIN (Optional)</label>
+            <input id="profile-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="Optional PIN" class="w-full px-3 py-2 text-xs font-mono font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-red-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] font-bold uppercase mb-1">Study Tactic</label>
+          <select id="profile-tactic-select" class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:outline-none">
+            <option value="content-first">Content-First + Quizlet</option>
+            <option value="integrated-qbank">Integrated QBank + Cards</option>
+            <option value="visual-video">Visual (Sketchy / Pathoma)</option>
+            <option value="high-volume-pq">High-Volume Timed PQs</option>
+          </select>
+        </div>
+
+        <p class="text-[11px] opacity-75 leading-relaxed">
+          Use the same <strong>Username / Sync Handle</strong> on your MacBook and iPad so your checkmarks and schedule updates sync automatically.
+        </p>
+
+        <div class="flex items-center justify-end pt-1">
+          <button type="submit" class="studio-btn px-5 py-2 rounded-xl neon-green-btn text-xs font-bold cursor-pointer">
+            Save &amp; Sync
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ADD OSCE / LAB / BULK UPLOADER -->
+  <div id="osce-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="osce-modal-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-xs"></div>
+    <div class="relative studio-card w-full max-w-lg rounded-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col">
+      <div class="broadcast-bar px-5 py-3 flex items-center justify-between">
+        <h2 class="font-mono text-xs font-bold text-white">ADD OSCE / LAB / SCHEDULE <span class="text-red-500">■</span></h2>
+        <button onclick="closeOsceModal()" class="w-7 h-7 rounded-lg bg-zinc-800 text-zinc-200 font-bold hover:text-white cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5">
+        <form id="osce-single-form" class="space-y-3">
+          <input id="osce-title-input" type="text" required placeholder="Event title (e.g., EPC IV OSCE #1)" class="w-full px-3.5 py-2 text-xs font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-lime-400 focus:outline-none" />
+          <div class="grid grid-cols-2 gap-3">
+            <input id="osce-date-input" type="date" required class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:outline-none" />
+            <input id="osce-time-input" type="text" placeholder="Time (e.g., 1:00 PM)" class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <select id="osce-category-select" class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:outline-none">
+              <option value="osce">OSCE / Lab Practical</option>
+              <option value="exam">Written Exam</option>
+              <option value="bsopc">BSOPC E-Module</option>
+              <option value="content">First Aid / Study</option>
+            </select>
+            <select id="osce-buffer-select" class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:outline-none">
+              <option value="3">3-Day Focus Buffer</option>
+              <option value="2">2-Day Focus Buffer</option>
+              <option value="0">No Buffer</option>
+            </select>
+          </div>
+          <button type="submit" class="studio-btn w-full py-2.5 rounded-xl neon-green-btn text-xs font-bold cursor-pointer">
+            Add to Study Desk
+          </button>
+        </form>
+
+        <div class="pt-4 border-t border-zinc-200 dark:border-zinc-800 space-y-2.5">
+          <div class="font-mono text-[11px] font-bold">BULK UPLOAD (.ICS / .CSV)</div>
+          <textarea id="bulk-schedule-textarea" rows="3" placeholder="2027-02-05 | 8:00 AM | OPP IV Lab Practical #1&#10;2027-02-16 | 1:00 PM | EPC IV OSCE #1" class="w-full p-3 text-xs font-mono rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:outline-none"></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <label class="studio-btn px-3.5 py-2 rounded-xl bg-zinc-200 dark:bg-zinc-800 text-xs font-bold cursor-pointer">
+              Upload .ICS / .CSV
+              <input id="bulk-schedule-file" type="file" accept=".ics,.csv,.txt" class="hidden" />
+            </label>
+            <button id="bulk-import-btn" type="button" class="studio-btn px-4 py-2 rounded-xl bg-zinc-950 dark:bg-zinc-100 text-lime-400 dark:text-zinc-950 text-xs font-bold cursor-pointer">
+              Import Lines
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: BUILT-IN SMART AI ASSISTANT -->
+  <div id="ai-assistant-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="ai-assistant-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-xs"></div>
+    <div class="relative studio-card w-full max-w-lg rounded-2xl overflow-hidden z-10">
+      <div class="broadcast-bar px-5 py-3 flex items-center justify-between">
+        <h2 class="font-mono text-xs font-bold text-white">⚡ SMART SCHEDULE UPDATER <span class="text-red-500">■</span></h2>
+        <button onclick="closeAiModal()" class="w-7 h-7 rounded-lg bg-zinc-800 text-zinc-200 font-bold hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form id="ai-assistant-form" class="p-6 space-y-3">
+        <p class="text-xs opacity-80">Type or paste new OSCEs, lab dates, or daily tasks (e.g., “Feb 16 at 1 PM” or “2027-02-16”).</p>
+        <textarea id="ai-assistant-input" rows="4" required placeholder="Examples:&#10;• Add EPC IV OSCE #1 on Feb 16 at 1:00 PM with a 3-day focus buffer&#10;• Add First Aid Cardio p. 280-305 on Dec 28&#10;• 2/25 9:00 AM OPP IV Lab Practical (2-day buffer)" class="w-full p-3.5 text-xs font-medium rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:border-lime-400 focus:outline-none"></textarea>
+        <div id="ai-assistant-reply" class="hidden p-3 rounded-xl bg-lime-400/15 border border-lime-400/40 text-xs font-semibold leading-relaxed"></div>
+        <div class="flex justify-end">
+          <button id="ai-assistant-submit" type="submit" class="studio-btn px-5 py-2 rounded-xl neon-green-btn text-xs font-bold cursor-pointer">
+            Apply Update ⚡
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: INSTALL ON MACBOOK & IPAD -->
+  <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="install-modal-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-xs"></div>
+    <div class="relative studio-card w-full max-w-lg rounded-2xl overflow-hidden z-10">
+      <div class="broadcast-bar px-5 py-3 flex items-center justify-between">
+        <h2 class="font-mono text-xs font-bold text-white">INSTALL ON MACBOOK &amp; IPAD <span class="text-red-500">■</span></h2>
+        <button onclick="closeInstallModal()" class="w-7 h-7 rounded-lg bg-zinc-800 text-zinc-200 font-bold hover:text-white cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-xs leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 space-y-1.5">
+          <div class="font-mono font-bold text-lime-700 dark:text-lime-400">1. MACBOOK DOCK APP</div>
+          <p>Download the app file below, open it in <strong>Safari</strong>, and click <strong>File → Add to Dock…</strong> in the top menu bar.</p>
+          <button id="download-app-html-btn" class="studio-btn mt-1.5 px-4 py-2 rounded-xl neon-green-btn font-bold cursor-pointer">
+            Download Jordyn_COMLEX_Desk.html
+          </button>
+        </div>
+        <div class="p-3.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 space-y-1">
+          <div class="font-mono font-bold text-sky-700 dark:text-sky-400">2. IPAD HOME SCREEN APP</div>
+          <p>Drop that file onto <strong>app.netlify.com/drop</strong> for a permanent link, open it in iPad <strong>Safari</strong>, tap <strong>Share → Add to Home Screen</strong>, and keep your Sync Key (<code>jordyn-comlex-2027</code>) active so both devices stay synced live.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: CUSTOMIZE DIRECT QUIZLET DECK LINKS -->
+  <div id="deck-links-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="deck-links-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-xs"></div>
+    <div class="relative studio-card w-full max-w-lg rounded-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col">
+      <div class="broadcast-bar px-5 py-3 flex items-center justify-between">
+        <h2 class="font-mono text-xs font-bold text-white">DIRECT QUIZLET DECK URLS <span class="text-red-500">■</span></h2>
+        <button onclick="closeDeckLinksModal()" class="w-7 h-7 rounded-lg bg-zinc-800 text-zinc-200 font-bold hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form id="deck-links-form" class="p-6 overflow-y-auto space-y-3 text-xs">
+        <p class="opacity-80">Paste the direct URLs to your exact Quizlet sets below (or leave the built-in Quizlet search links) so clicking <strong>Open Deck ↗</strong> on any scheduled day launches your exact deck:</p>
+        <div id="deck-links-inputs" class="space-y-3"></div>
+        <div class="flex justify-end pt-2">
+          <button type="submit" class="studio-btn px-5 py-2 rounded-xl neon-green-btn text-xs font-bold cursor-pointer">
+            Save Deck Links
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Studio Lower-Third Toast Notification -->
+  <div id="status-toast" class="fixed bottom-5 right-5 z-50 hidden">
+    <div class="px-4 py-2.5 rounded-xl bg-zinc-950 text-white border-2 border-red-500 text-xs font-mono font-bold shadow-xl">
+      <span id="status-toast-text">Saved!</span>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. JORDYN'S PERSONAL DATA & CALENDAR ENGINE (DEC 2026 – JUN 2027)
+    // =========================================================================
+    const SYNC_KEY_STORAGE = "jordyn_comlex_sync_key_v1";
+    const LOCAL_STATE_PREFIX = "jordyn_comlex_state_v1_";
+    const SAVED_ACCOUNTS_STORAGE = "jordyn_comlex_saved_accounts_v1";
+    const LOGGED_IN_FLAG_STORAGE = "jordyn_comlex_logged_in_v1";
+    const TOTAL_QUIZLET_CARDS = 3706;
+
+    const MONTHS_CONFIG = [
+      { key: "2026-12", year: 2026, monthIndex: 11, title: "December 2026", subtitle: "Finals, Remediation Exam 1 & Early First Aid / Quizlet Prep" },
+      { key: "2027-01", year: 2027, monthIndex: 0, title: "January 2027", subtitle: "Endo, Repro/GU, Integ & BSOPC #3" },
+      { key: "2027-02", year: 2027, monthIndex: 1, title: "February 2027", subtitle: "Mid-Semester COMSAE, White Coat & BSOPC #4–5" },
+      { key: "2027-03", year: 2027, monthIndex: 2, title: "March 2027", subtitle: "Gastro, Beh Med, Spring Break & BSOPC #6–7" },
+      { key: "2027-04", year: 2027, monthIndex: 3, title: "April 2027", subtitle: "Lectures End (4/21), Baseline COMSAE & First Aid + Quizlet Sweep" },
+      { key: "2027-05", year: 2027, monthIndex: 4, title: "May 2027", subtitle: "QBank Sprint & 5/24 Benchmark COMSAE (450+ Target)" },
+      { key: "2027-06", year: 2027, monthIndex: 5, title: "June 2027", subtitle: "Post-Benchmark Flex Window, Backup (6/21) & Boards (6/23)" }
+    ];
+    let isLoggedIn = false;
+    let syncKey = "jordyn-comlex-2027";
+    let userProfile = {
+      name: "Jordyn",
+      pin: "",
+      startMonth: "2026-12",
+      crunchDays: 3,
+      boardDate: "2027-06-23",
+      tactic: "content-first"
+    };
+    let activeMonthKey = "2026-12";
+    let selectedDateKey = "2026-12-01";
+    let completedTasks = {};
+    let customOsces = [];
+    let customTodos = {};
+    let hiddenTasks = {};
+    let customDeckUrls = {};
+    let weeklyPqGoal = 75;
+    let hideTbdPlaceholders = false;
+
+    const QUIZLET_DECK_CATALOG = [
+      {
+        id: "risk-factors",
+        name: "HY Risk Factors - Mehlman",
+        cards: "143 cards",
+        schedule: "Dec 5–7 & Apr 22",
+        matchRegex: /risk factors/i,
+        defaultUrl: "https://quizlet.com/subject/HY-Risk-Factors-Mehlman/"
+      },
+      {
+        id: "micro-comlex",
+        name: "Microbiology for COMLEX Level 1",
+        cards: "107 cards",
+        schedule: "Dec 9–11 & Apr 22",
+        matchRegex: /microbiology for comlex|comlex micro|micro & risk/i,
+        defaultUrl: "https://quizlet.com/subject/Microbiology-for-COMLEX-Level-1/"
+      },
+      {
+        id: "omm-comlex",
+        name: "OMM for the COMLEX",
+        cards: "725 cards",
+        schedule: "Dec 20–23 & Apr 23–24",
+        matchRegex: /omm for the comlex|omm quizlet|starred omm/i,
+        defaultUrl: "https://quizlet.com/subject/OMM-for-the-COMLEX/"
+      },
+      {
+        id: "mehlman-arrows",
+        name: "Mehlman arrows - HY concepts USMLE",
+        cards: "219 cards",
+        schedule: "Dec 27, Dec 29 & Apr 28–29",
+        matchRegex: /mehlman arrows|hy arrows/i,
+        defaultUrl: "https://quizlet.com/subject/Mehlman-arrows-HY-concepts-USMLE/"
+      },
+      {
+        id: "fa-rapid",
+        name: "Step 1 First Aid Rapid Review",
+        cards: "436 cards",
+        schedule: "Dec 28 & May 1–2",
+        matchRegex: /rapid review/i,
+        defaultUrl: "https://quizlet.com/subject/Step-1-First-Aid-Rapid-Review/"
+      },
+      {
+        id: "hy-pharm-path",
+        name: "High Yield Pharm + Pathology",
+        cards: "2,076 cards",
+        schedule: "Apr 25–27 & May 3–4",
+        matchRegex: /high yield pharm|hy pharm/i,
+        defaultUrl: "https://quizlet.com/subject/High-Yield-Pharm-Pathology/"
+      },
+      {
+        id: "qbank-misses",
+        name: "Personal QBank Misses Deck",
+        cards: "Ongoing",
+        schedule: "Daily starting May 5",
+        matchRegex: /qbank misses/i,
+        defaultUrl: "https://quizlet.com/latest"
+      }
+    ];
+
+    function getDeckUrl(deckId) {
+      const deck = QUIZLET_DECK_CATALOG.find(d => d.id === deckId);
+      if (!deck) return "https://quizlet.com/latest";
+      const custom = (customDeckUrls[deckId] || "").trim();
+      return custom || deck.defaultUrl;
+    }
+
+    function getTaskResourceLinks(task) {
+      const links = [];
+      const txt = task.text || "";
+
+      QUIZLET_DECK_CATALOG.forEach(deck => {
+        if (deck.matchRegex.test(txt)) {
+          links.push({
+            label: "Open Quizlet ↗",
+            url: getDeckUrl(deck.id),
+            badgeClass: "bg-violet-500/20 text-violet-700 dark:text-violet-300 border-violet-500/40"
+          });
+        }
+      });
+
+      if (links.length === 0 && (task.type === "quizlet" || /quizlet|flashcards|deck/i.test(txt))) {
+        links.push({
+          label: "Quizlet ↗",
+          url: "https://quizlet.com/latest",
+          badgeClass: "bg-violet-500/20 text-violet-700 dark:text-violet-300 border-violet-500/40"
+        });
+      }
+
+      if (/truelearn/i.test(txt)) {
+        links.push({
+          label: "TrueLearn ↗",
+          url: "https://app.truelearn.com",
+          badgeClass: "bg-sky-500/20 text-sky-700 dark:text-sky-300 border-sky-500/40"
+        });
+      }
+
+      if (/uworld/i.test(txt)) {
+        links.push({
+          label: "UWorld ↗",
+          url: "https://apps.uworld.com",
+          badgeClass: "bg-blue-500/20 text-blue-700 dark:text-blue-300 border-blue-500/40"
+        });
+      }
+
+      if (links.length === 0 && task.type === "qbank") {
+        links.push({
+          label: "TrueLearn ↗",
+          url: "https://app.truelearn.com",
+          badgeClass: "bg-sky-500/20 text-sky-700 dark:text-sky-300 border-sky-500/40"
+        });
+        links.push({
+          label: "UWorld ↗",
+          url: "https://apps.uworld.com",
+          badgeClass: "bg-blue-500/20 text-blue-700 dark:text-blue-300 border-blue-500/40"
+        });
+      }
+
+      return links;
+    }
+
+    let firebaseDb = null;
+    let firebaseUser = null;
+    let activeSnapshotUnsub = null;
+    let cloudSaveTimer = null;
+    let isApplyingRemoteUpdate = false;
+
+    const TACTIC_CONFIG = {
+      "content-first": {
+        label: "Content-First + Quizlet",
+        summary: "Finish First Aid & all 7 Quizlet decks first (4/22–5/4), then switch to 80–120 timed TrueLearn/UWorld Qs/day starting 5/5—with custom focus buffers before every exam."
+      },
+      "integrated-qbank": {
+        label: "Integrated QBank + Cards",
+        summary: "Pair daily 40–80 system-matched TrueLearn/UWorld questions directly with First Aid & spaced-repetition flashcards throughout Dedicated."
+      },
+      "visual-video": {
+        label: "Visual (Sketchy / Pathoma)",
+        summary: "Anchor weak systems with Sketchy Micro/Pharm & Pathoma chapters alongside high-yield OMM drills and timed QBank blocks."
+      },
+      "high-volume-pq": {
+        label: "High-Volume Timed PQs",
+        summary: "Prioritize 120–160 timed random COMLEX-style questions daily with rapid missed-concept review and OMM formula recall."
+      }
+    };
+
+    const WRITTEN_EXAM_ANCHORS = [
+      { examDate: "2027-01-20", label: "Repro (1); Endo (1); Integ (1) Exam (Jan 20)" },
+      { examDate: "2027-02-01", label: "Repro (2); Endo (2); Integ (2) Exam (Feb 1)" },
+      { examDate: "2027-02-08", label: "OPP IV (1); EPC IV (1) Exam (Feb 8)" },
+      { examDate: "2027-02-17", label: "Repro (3); Endo (3); Integ (3) Exam (Feb 17)" },
+      { examDate: "2027-03-05", label: "Repro (4); Gastro (1); Beh Med (1) Exam (Mar 5)" },
+      { examDate: "2027-03-11", label: "OPP IV (2); EPC IV (2) Exam (Mar 11)" },
+      { examDate: "2027-03-19", label: "Repro (5); Gastro (2); Beh Med (2) Exam (Mar 19)" },
+      { examDate: "2027-04-16", label: "Repro (6); Gastro (3); Beh Med (3) Exam (Apr 16)" },
+      { examDate: "2027-04-21", label: "OPP IV (3); EPC IV (3) Final (Apr 21)" }
+    ];
+
+    const TENTATIVE_OSCE_DATES = {
+      "2027-01-27": "Tentative OPP IV / EPC IV Lab Practical Window (confirm syllabus)",
+      "2027-02-11": "Tentative EPC IV OSCE #1 Window (upload exact date)",
+      "2027-03-15": "Tentative OPP IV Practical #2 Window (upload exact date)",
+      "2027-04-08": "Tentative EPC IV Final OSCE Window (upload exact date)"
+    };
+
+    const BASE_EVENTS = {
+      "2026-12-01": {
+        phase: "Fall Finals",
+        title: "Respiratory F26 Final Exam",
+        tasks: [
+          { type: "exam", text: "Morning: High-yield pulmonary physiology, V/Q mismatch & pharm rapid review" },
+          { type: "exam", text: "4:00 PM: Respiratory F26 Final Exam" }
+        ],
+        flow: ["Morning: Rapid Respiratory formula & pharm review", "4:00 PM: Respiratory F26 Final Exam"]
+      },
+      "2026-12-02": {
+        phase: "Fall Finals",
+        title: "OPP III / EPC III Final Exam",
+        tasks: [
+          { type: "exam", text: "8:00 AM: OPP III / EPC III Final Exam (sacrum, pelvis, cranial & viscerosomatics)" },
+          { type: "rest", text: "Afternoon: Celebrate finishing Fall Semester finals!" }
+        ],
+        flow: ["8:00 AM: OPP III / EPC III Final Exam", "Afternoon: Post-finals rest"]
+      },
+      "2026-12-05": {
+        phase: "Dec Board Prep",
+        title: "FA Biochem (Molecular) + Risk Factors",
+        tasks: [
+          { type: "content", text: "First Aid Biochemistry Sec. 1: DNA replication, repair, transcription & translation" },
+          { type: "quizlet", text: "Quizlet: HY Risk Factors - Mehlman (Cards 1–50 / 143)" }
+        ],
+        flow: ["10:00 AM: First Aid Biochem Molecular & Genetics", "11:30 AM: Mehlman HY Risk Factors (50 cards)"]
+      },
+      "2026-12-06": {
+        phase: "Dec Board Prep",
+        title: "FA Biochem (Metabolism & Vitamins)",
+        tasks: [
+          { type: "content", text: "First Aid Biochemistry Sec. 2: Rate-limiting enzymes, glycogen/lysosomal storage & vitamins" },
+          { type: "quizlet", text: "Quizlet: HY Risk Factors - Mehlman (Cards 51–100 / 143)" }
+        ],
+        flow: ["10:00 AM: First Aid Metabolism & Vitamins", "11:30 AM: Mehlman HY Risk Factors (50 cards)"]
+      },
+      "2026-12-07": {
+        phase: "Dec Board Prep",
+        title: "FA Immunology (Innate/Adaptive)",
+        tasks: [
+          { type: "content", text: "First Aid Immunology Sec. 1: Cytokines, complement cascade & MHC I/II" },
+          { type: "quizlet", text: "Quizlet: HY Risk Factors - Mehlman (Finish Cards 101–143)" }
+        ],
+        flow: ["10:00 AM: First Aid Immunology Cytokines & Complement", "11:30 AM: Finish HY Risk Factors deck"]
+      },
+      "2026-12-08": {
+        phase: "Dec Board Prep",
+        title: "FA Immunology (Hypersensitivities)",
+        tasks: [
+          { type: "content", text: "First Aid Immunology Sec. 2: Hypersensitivities I–IV, primary immunodeficiencies & transplant" },
+          { type: "quizlet", text: "Review flagged cards from HY Risk Factors deck" }
+        ],
+        flow: ["10:00 AM: First Aid Immunodeficiencies & Hypersensitivities", "11:30 AM: Flagged Risk Factors review"]
+      },
+      "2026-12-09": {
+        phase: "Dec Board Prep",
+        title: "FA Micro (Bacteriology) + Micro Deck",
+        tasks: [
+          { type: "content", text: "First Aid Microbiology Sec. 1: Gram-positive & Gram-negative bacteria + toxins" },
+          { type: "quizlet", text: "Quizlet: Microbiology for COMLEX Level 1 (Cards 1–40 / 107)" }
+        ],
+        flow: ["10:00 AM: First Aid Bacteriology", "11:30 AM: COMLEX Micro Quizlet (40 cards)"]
+      },
+      "2026-12-10": {
+        phase: "Dec Board Prep",
+        title: "FA Micro (Virology) + Micro Deck",
+        tasks: [
+          { type: "content", text: "First Aid Microbiology Sec. 2: DNA/RNA viruses, hepatitis serologies & HIV" },
+          { type: "quizlet", text: "Quizlet: Microbiology for COMLEX Level 1 (Cards 41–80 / 107)" }
+        ],
+        flow: ["10:00 AM: First Aid Virology", "11:30 AM: COMLEX Micro Quizlet (40 cards)"]
+      },
+      "2026-12-11": {
+        phase: "Dec Board Prep",
+        title: "FA Micro (Fungi/Parasites) + Micro Deck",
+        tasks: [
+          { type: "content", text: "First Aid Microbiology Sec. 3: Dimorphic fungi, opportunists, protozoa & helminths" },
+          { type: "quizlet", text: "Quizlet: Microbiology for COMLEX Level 1 (Finish Cards 81–107)" }
+        ],
+        flow: ["10:00 AM: First Aid Mycology & Parasitology", "11:30 AM: Finish COMLEX Micro Quizlet"]
+      },
+      "2026-12-14": {
+        phase: "Remediation Crunch",
+        title: "Remediation Exam 1 Crunch (Day 1 of 3)",
+        tasks: [
+          { type: "crunch", text: "3-Day Remediation Exam 1 Crunch: Focus 100% on Remediation Exam 1 lectures & objectives" },
+          { type: "crunch", text: "Complete targeted practice questions for Remediation Exam 1" }
+        ],
+        flow: ["All Day: Dedicated Remediation Exam 1 study block"]
+      },
+      "2026-12-15": {
+        phase: "Remediation Crunch",
+        title: "Remediation Exam 1 Crunch (Day 2 of 3)",
+        tasks: [
+          { type: "crunch", text: "3-Day Remediation Exam 1 Crunch: High-yield pathology, pharm & mechanism review" },
+          { type: "crunch", text: "Review missed questions & weak topics from Day 1" }
+        ],
+        flow: ["All Day: Dedicated Remediation Exam 1 study block"]
+      },
+      "2026-12-16": {
+        phase: "Remediation Crunch",
+        title: "Remediation Exam 1 Crunch (Day 3 of 3)",
+        tasks: [
+          { type: "crunch", text: "3-Day Remediation Exam 1 Crunch: Final rapid summary sheet & formula review" },
+          { type: "rest", text: "Stop studying by 7:00 PM — get full sleep before 8 AM exam" }
+        ],
+        flow: ["Morning/Afternoon: Final rapid review", "Evening: Rest & sleep"]
+      },
+      "2026-12-17": {
+        phase: "Exam Day",
+        title: "Remediation Exam 1 (8:00 AM)",
+        tasks: [
+          { type: "exam", text: "8:00 AM: Remediation Exam 1" },
+          { type: "rest", text: "Afternoon: Take the rest of the day completely off!" }
+        ],
+        flow: ["8:00 AM: Remediation Exam 1", "Afternoon: Well-earned break"]
+      },
+      "2026-12-20": {
+        phase: "Dec Board Prep",
+        title: "FA General Pathology + OMM Deck",
+        tasks: [
+          { type: "content", text: "First Aid Pathology: Cell injury, adaptation, acute/chronic inflammation & neoplasia" },
+          { type: "quizlet", text: "Quizlet: OMM for the COMLEX (Cards 1–75 / 725 — Viscerosomatics)" }
+        ],
+        flow: ["10:00 AM: First Aid General Pathology", "11:30 AM: OMM Quizlet (75 cards)"]
+      },
+      "2026-12-21": {
+        phase: "Dec Board Prep",
+        title: "FA General Pharmacology + OMM Deck",
+        tasks: [
+          { type: "content", text: "First Aid Pharmacology: PK/PD, autonomic nervous system drugs & toxicities/antidotes" },
+          { type: "quizlet", text: "Quizlet: OMM for the COMLEX (Cards 76–150 / 725 — Chapman Points)" }
+        ],
+        flow: ["10:00 AM: First Aid General Pharm & Autonomics", "11:30 AM: OMM Quizlet (75 cards)"]
+      },
+      "2026-12-22": {
+        phase: "Dec Board Prep",
+        title: "FA Endocrine Preview + OMM Deck",
+        tasks: [
+          { type: "content", text: "First Aid Endocrine Preview: Hypothalamic-pituitary axis, thyroid & adrenal physiology" },
+          { type: "quizlet", text: "Quizlet: OMM for the COMLEX (Cards 151–225 / 725 — Sacrum & Pelvis)" }
+        ],
+        flow: ["10:00 AM: First Aid Endocrine Preview for Spring Block 1", "11:30 AM: OMM Quizlet (75 cards)"]
+      },
+      "2026-12-23": {
+        phase: "Dec Board Prep",
+        title: "FA Repro / GU Preview + OMM Deck",
+        tasks: [
+          { type: "content", text: "First Aid Reproductive & Renal/GU Preview: Embryology, menstrual cycle & nephron basics" },
+          { type: "quizlet", text: "Quizlet: OMM for the COMLEX (Cards 226–300 / 725 — Cranial & Counterstrain)" }
+        ],
+        flow: ["10:00 AM: First Aid Repro/GU Preview", "11:30 AM: OMM Quizlet (75 cards)"]
+      },
+      "2026-12-27": {
+        phase: "Dec Board Prep",
+        title: "FA MSK / Integument Preview + HY Arrows",
+        tasks: [
+          { type: "content", text: "First Aid MSK & Dermatology Preview: Brachial plexus, upper/lower extremity nerves & skin lesions" },
+          { type: "quizlet", text: "Quizlet: Mehlman arrows - HY concepts USMLE (Cards 1–60 / 219)" }
+        ],
+        flow: ["10:00 AM: First Aid MSK/Integument Preview", "11:30 AM: Mehlman HY Arrows (60 cards)"]
+      },
+      "2026-12-28": {
+        phase: "Dec Board Prep",
+        title: "FA Rapid Review + Warm-Up PQs",
+        tasks: [
+          { type: "quizlet", text: "Quizlet: Step 1 First Aid Rapid Review (Cards 1–100 / 436)" },
+          { type: "qbank", text: "15 untimed TrueLearn OMM warm-up questions + read explanations" }
+        ],
+        flow: ["10:00 AM: FA Rapid Review Quizlet (100 cards)", "11:15 AM: 15 untimed OMM warm-up questions"]
+      },
+      "2026-12-29": {
+        phase: "Dec Board Prep",
+        title: "Mehlman HY Arrows + Warm-Up PQs",
+        tasks: [
+          { type: "quizlet", text: "Quizlet: Mehlman arrows - HY concepts USMLE (Cards 61–120 / 219)" },
+          { type: "qbank", text: "15 untimed TrueLearn Biochem/Immuno/Micro warm-up questions" }
+        ],
+        flow: ["10:00 AM: Mehlman HY Arrows (60 cards)", "11:15 AM: 15 untimed foundational PQs"]
+      },
+      "2026-12-30": {
+        phase: "Dec Board Prep",
+        title: "December Wrap-Up & Spring Prep",
+        tasks: [
+          { type: "content", text: "Organize Spring Block 1 binders (Endocrine, Repro/GU, Integumentary, OPP IV, EPC IV)" },
+          { type: "quizlet", text: "Light 30-card mixed review from December Quizlet decks" }
+        ],
+        flow: ["10:00 AM: Set up Spring Block 1 materials", "11:00 AM: Light 30-card Quizlet review"]
+      },
+      "2027-01-04": {
+        phase: "Spring Kickoff",
+        title: "Spring Semester Week 1 Kickoff",
+        tasks: [
+          { type: "milestone", text: "Spring Semester Week 1 begins (Endo, Repro/GU, Integ, OPP IV, EPC IV)" },
+          { type: "qbank", text: "Set weekly Spring BSOPC PQ rhythm (75 Qs/week on non-crunch weeks)" }
+        ],
+        flow: ["8:00 AM: Spring Semester Week 1 lectures & orientation"]
+      },
+      "2027-01-20": {
+        phase: "Block Exam",
+        title: "Repro (1); Endo (1); Integ (1) Exam",
+        tasks: [
+          { type: "exam", text: "Written Exam: Repro (1); Endo (1); Integ (1)" },
+          { type: "rest", text: "Afternoon: Post-exam recovery & light reset" }
+        ],
+        flow: ["Morning: Repro/Endo/Integ Exam #1", "Afternoon: Recharge"]
+      },
+      "2027-01-22": {
+        phase: "BSOPC",
+        title: "BSOPC E-Module #3 Due",
+        tasks: [
+          { type: "qbank", text: "Submit BSOPC E-Module #3 & log weekly TrueLearn/UWorld PQ quota", isSpringPqWeek: true }
+        ],
+        flow: ["Submit BSOPC E-Module #3 before deadline"]
+      },
+      "2027-02-01": {
+        phase: "Block Exam",
+        title: "Repro (2); Endo (2); Integ (2) Exam",
+        tasks: [
+          { type: "exam", text: "Written Exam: Repro (2); Endo (2); Integ (2)" }
+        ],
+        flow: ["Morning: Repro/Endo/Integ Exam #2"]
+      },
+      "2027-02-08": {
+        phase: "OPP / EPC Exam",
+        title: "OPP IV (1); EPC IV (1) Exam",
+        tasks: [
+          { type: "exam", text: "Written Exam: OPP IV (1); EPC IV (1)" }
+        ],
+        flow: ["Morning: OPP IV / EPC IV Exam #1"]
+      },
+      "2027-02-12": {
+        phase: "BSOPC",
+        title: "BSOPC E-Module #4 Due",
+        tasks: [
+          { type: "qbank", text: "Submit BSOPC E-Module #4 & complete weekly PQ quota", isSpringPqWeek: true }
+        ],
+        flow: ["Submit BSOPC E-Module #4"]
+      },
+      "2027-02-17": {
+        phase: "Block Exam",
+        title: "Repro (3); Endo (3); Integ (3) Exam",
+        tasks: [
+          { type: "exam", text: "Written Exam: Repro (3); Endo (3); Integ (3)" }
+        ],
+        flow: ["Morning: Repro/Endo/Integ Exam #3"]
+      },
+      "2027-02-22": {
+        phase: "Milestone",
+        title: "Mid-Semester COMSAE Assessment",
+        tasks: [
+          { type: "milestone", text: "Take Mid-Semester COMSAE — establish baseline & identify top 2 weak systems" }
+        ],
+        flow: ["All Day: Mid-Semester COMSAE"]
+      },
+      "2027-02-26": {
+        phase: "BSOPC",
+        title: "BSOPC E-Module #5 Due",
+        tasks: [
+          { type: "qbank", text: "Submit BSOPC E-Module #5 & complete weekly PQ quota", isSpringPqWeek: true }
+        ],
+        flow: ["Submit BSOPC E-Module #5"]
+      },
+      "2027-02-27": {
+        phase: "Milestone",
+        title: "White Coat Ceremony",
+        tasks: [
+          { type: "milestone", text: "LMU-DCOM White Coat Ceremony — celebrate with family & friends!" }
+        ],
+        flow: ["White Coat Ceremony celebration"]
+      },
+      "2027-03-05": {
+        phase: "Block Exam",
+        title: "Repro (4); Gastro (1); Beh Med (1) Exam",
+        tasks: [
+          { type: "exam", text: "Written Exam: Repro (4); Gastro (1); Beh Med (1)" }
+        ],
+        flow: ["Morning: Repro/Gastro/Beh Med Exam #1"]
+      },
+      "2027-03-11": {
+        phase: "OPP / EPC Exam",
+        title: "OPP IV (2); EPC IV (2) Exam",
+        tasks: [
+          { type: "exam", text: "Written Exam: OPP IV (2); EPC IV (2)" }
+        ],
+        flow: ["Morning: OPP IV / EPC IV Exam #2"]
+      },
+      "2027-03-12": {
+        phase: "BSOPC",
+        title: "BSOPC E-Module #6 Due",
+        tasks: [
+          { type: "qbank", text: "Submit BSOPC E-Module #6 & complete weekly PQ quota", isSpringPqWeek: true }
+        ],
+        flow: ["Submit BSOPC E-Module #6"]
+      },
+      "2027-03-19": {
+        phase: "Block Exam",
+        title: "Repro (5); Gastro (2); Beh Med (2) Exam",
+        tasks: [
+          { type: "exam", text: "Written Exam: Repro (5); Gastro (2); Beh Med (2) — Spring Break starts after!" }
+        ],
+        flow: ["Morning: Repro/Gastro/Beh Med Exam #2", "Afternoon: Spring Break begins!"]
+      },
+      "2027-04-02": {
+        phase: "BSOPC",
+        title: "BSOPC E-Module #7 Due",
+        tasks: [
+          { type: "qbank", text: "Submit BSOPC E-Module #7 & complete weekly PQ quota", isSpringPqWeek: true }
+        ],
+        flow: ["Submit BSOPC E-Module #7"]
+      },
+      "2027-04-16": {
+        phase: "Block Exam",
+        title: "Repro (6); Gastro (3); Beh Med (3) Exam",
+        tasks: [
+          { type: "exam", text: "Final Systems Written Exam: Repro (6); Gastro (3); Beh Med (3)" }
+        ],
+        flow: ["Morning: Final Systems Written Exam"]
+      },
+      "2027-04-21": {
+        phase: "Dedicated Kickoff",
+        title: "OPP IV / EPC IV Final + Dedicated Starts!",
+        tasks: [
+          { type: "exam", text: "Morning: OPP IV (3); EPC IV (3) Final Exam" },
+          { type: "milestone", text: "Afternoon: Take Baseline Dedicated COMSAE & map Phase 1 First Aid + Quizlet sweep" }
+        ],
+        flow: ["Morning: OPP IV / EPC IV Final", "Afternoon: Baseline COMSAE & Dedicated setup"]
+      },
+      "2027-04-22": {
+        phase: "Phase 1: Content + Quizlet",
+        title: "Dedicated Day 1: Cardio/Resp + Risk Factors & Micro",
+        tasks: [
+          { type: "content", text: "First Aid Deep Sweep: Cardiovascular & Respiratory pathology/pharm" },
+          { type: "quizlet", text: "Quizlet: Complete HY Risk Factors (143) + Micro for COMLEX (107)" }
+        ],
+        flow: ["8:30 AM – 1:00 PM: First Aid Cardio & Resp", "2:00 PM – 5:00 PM: HY Risk Factors & Micro decks"]
+      },
+      "2027-04-23": {
+        phase: "Phase 1: Content + Quizlet",
+        title: "Dedicated Day 2: Renal/GI + OMM Deck (Part 1)",
+        tasks: [
+          { type: "content", text: "First Aid Deep Sweep: Renal/Acid-Base & Gastrointestinal" },
+          { type: "quizlet", text: "Quizlet: OMM for the COMLEX (Cards 1–365 / 725)" }
+        ],
+        flow: ["8:30 AM – 1:00 PM: First Aid Renal & GI", "2:00 PM – 5:00 PM: OMM Quizlet (365 cards)"]
+      },
+      "2027-04-24": {
+        phase: "Phase 1: Content + Quizlet",
+        title: "Dedicated Day 3: Endo/Repro + OMM Deck (Part 2)",
+        tasks: [
+          { type: "content", text: "First Aid Deep Sweep: Endocrine & Reproductive" },
+          { type: "quizlet", text: "Quizlet: Finish OMM for the COMLEX (Cards 366–725)" }
+        ],
+        flow: ["8:30 AM – 1:00 PM: First Aid Endo & Repro", "2:00 PM – 5:00 PM: Finish OMM Quizlet"]
+      },
+      "2027-04-25": {
+        phase: "Phase 1: Content + Quizlet",
+        title: "Dedicated Day 4: Neuro/Psych + Pharm/Path (Part 1)",
+        tasks: [
+          { type: "content", text: "First Aid Deep Sweep: Neurology, Special Senses & Psychiatry" },
+          { type: "quizlet", text: "Quizlet: High Yield Pharm + Pathology (Cards 1–520 / 2,076)" }
+        ],
+        flow: ["8:30 AM – 1:00 PM: First Aid Neuro & Psych", "2:00 PM – 5:00 PM: HY Pharm + Path (520 cards)"]
+      },
+      "2027-04-26": {
+        phase: "Phase 1: Content + Quizlet",
+        title: "Dedicated Day 5: Heme/Onc + Pharm/Path (Part 2)",
+        tasks: [
+          { type: "content", text: "First Aid Deep Sweep: Hematology & Oncology" },
+          { type: "quizlet", text: "Quizlet: High Yield Pharm + Pathology (Cards 521–1,040 / 2,076)" }
+        ],
+        flow: ["8:30 AM – 1:00 PM: First Aid Heme/Onc", "2:00 PM – 5:00 PM: HY Pharm + Path (520 cards)"]
+      },
+      "2027-04-27": {
+        phase: "Phase 1: Content + Quizlet",
+        title: "Dedicated Day 6: MSK/Derm + Pharm/Path (Part 3)",
+        tasks: [
+          { type: "content", text: "First Aid Deep Sweep: Musculoskeletal, Connective Tissue & Dermatology" },
+          { type: "quizlet", text: "Quizlet: High Yield Pharm + Pathology (Cards 1,041–1,560 / 2,076)" }
+        ],
+        flow: ["8:30 AM – 1:00 PM: First Aid MSK & Derm", "2:00 PM – 5:00 PM: HY Pharm + Path (520 cards)"]
+      },
+      "2027-04-28": {
+        phase: "Phase 1: Content + Quizlet",
+        title: "Dedicated Day 7: Biochem/Genetics + Mehlman Arrows",
+        tasks: [
+          { type: "content", text: "First Aid Deep Sweep: Biochemistry, Nutrition & Genetics" },
+          { type: "quizlet", text: "Quizlet: Mehlman arrows - HY concepts USMLE (Cards 1–110 / 219)" }
+        ],
+        flow: ["8:30 AM – 1:00 PM: First Aid Biochem & Genetics", "2:00 PM – 5:00 PM: Mehlman HY Arrows (110 cards)"]
+      },
+      "2027-04-29": {
+        phase: "Phase 1: Content + Quizlet",
+        title: "Dedicated Day 8: Immunology + Finish Mehlman Arrows",
+        tasks: [
+          { type: "content", text: "First Aid Deep Sweep: Immunology & Immunodeficiencies" },
+          { type: "quizlet", text: "Quizlet: Finish Mehlman arrows - HY concepts USMLE (Cards 111–219)" }
+        ],
+        flow: ["8:30 AM – 1:00 PM: First Aid Immunology", "2:00 PM – 5:00 PM: Finish Mehlman HY Arrows"]
+      },
+      "2027-04-30": {
+        phase: "Phase 1: Content + Quizlet",
+        title: "Dedicated Day 9: Micro + Ethics/Biostats",
+        tasks: [
+          { type: "content", text: "First Aid Deep Sweep: Microbiology, Ethics, Epidemiology & Biostats formulas" },
+          { type: "quizlet", text: "Review starred cards across Micro & Risk Factors decks" }
+        ],
+        flow: ["8:30 AM – 1:00 PM: First Aid Micro & Biostats", "2:00 PM – 5:00 PM: Starred card consolidation"]
+      },
+      "2027-05-01": {
+        phase: "Phase 1: Content + Quizlet",
+        title: "Dedicated Day 10: FA Rapid Review (Part 1)",
+        tasks: [
+          { type: "quizlet", text: "Quizlet: Step 1 First Aid Rapid Review (Cards 1–220 / 436)" },
+          { type: "content", text: "Drill OMM viscerosomatic levels, Chapman points & cranial strains" }
+        ],
+        flow: ["9:00 AM – 1:00 PM: FA Rapid Review (220 cards)", "2:00 PM – 4:30 PM: OMM high-yield tables"]
+      },
+      "2027-05-02": {
+        phase: "Phase 1: Content + Quizlet",
+        title: "Dedicated Day 11: Finish FA Rapid Review",
+        tasks: [
+          { type: "quizlet", text: "Quizlet: Finish Step 1 First Aid Rapid Review (Cards 221–436)" },
+          { type: "rest", text: "Evening off to rest before final 2-day Pharm/Path finish" }
+        ],
+        flow: ["9:00 AM – 1:00 PM: Finish FA Rapid Review", "Afternoon/Evening: Rest"]
+      },
+      "2027-05-03": {
+        phase: "Phase 1: Content + Quizlet",
+        title: "Dedicated Day 12: Pharm + Path (Part 4)",
+        tasks: [
+          { type: "quizlet", text: "Quizlet: High Yield Pharm + Pathology (Cards 1,561–1,820 / 2,076)" },
+          { type: "content", text: "Review First Aid high-yield drug toxicities & antidotes" }
+        ],
+        flow: ["9:00 AM – 1:00 PM: HY Pharm + Path (260 cards)", "2:00 PM – 4:30 PM: Antidotes & toxicities"]
+      },
+      "2027-05-04": {
+        phase: "Phase 1 Complete",
+        title: "Dedicated Day 13: Finish All 7 Quizlet Decks!",
+        tasks: [
+          { type: "quizlet", text: "Quizlet: Finish High Yield Pharm + Pathology (Cards 1,821–2,076)" },
+          { type: "milestone", text: "All First Aid & 3,706 Quizlet cards complete — switch to 80–120 PQs/day tomorrow!" }
+        ],
+        flow: ["9:00 AM – 1:00 PM: Finish HY Pharm + Path", "Afternoon: Prep QBank blocks for May 5"]
+      },
+      "2027-05-23": {
+        phase: "Pre-Benchmark",
+        title: "Light OMM & Rest Before Benchmark COMSAE",
+        tasks: [
+          { type: "quizlet", text: "Morning: Light 45-minute OMM viscerosomatics & Biostats formula review" },
+          { type: "rest", text: "Afternoon/Evening: Full rest & early sleep for tomorrow's 450+ Benchmark COMSAE" }
+        ],
+        flow: ["Morning: Light 45-min formula recall", "Afternoon: Complete rest"]
+      },
+      "2027-05-24": {
+        phase: "Benchmark COMSAE",
+        title: "LMU-DCOM Benchmark COMSAE (450+ Target)",
+        tasks: [
+          { type: "milestone", text: "8:00 AM: Official LMU-DCOM Benchmark COMSAE (450+ target to clear for COMLEX Level 1)" },
+          { type: "rest", text: "Evening: Celebrate & decide whether to keep 6/23 or move boards up!" }
+        ],
+        flow: ["8:00 AM: Official Benchmark COMSAE", "Evening: Rest & test-date review"]
+      },
+      "2027-06-21": {
+        phase: "Final Countdown",
+        title: "Backup Test Date / Final OMM & Rest",
+        tasks: [
+          { type: "quizlet", text: "Morning: 1-hour OMM sacrum/pelvis/cranial + Mehlman HY Arrows rapid recall" },
+          { type: "rest", text: "Afternoon: Pack snacks, ID & earplugs — relax ahead of test day" }
+        ],
+        flow: ["Morning: 1-hr OMM & Arrows recall", "Afternoon: Pack & rest"]
+      },
+      "2027-06-22": {
+        phase: "Pre-Exam Rest",
+        title: "Day Before COMLEX-USA Level 1",
+        tasks: [
+          { type: "rest", text: "Zero heavy studying — take a walk, eat well, confirm Prometric check-in time & sleep early" }
+        ],
+        flow: ["All Day: Complete rest & mental recharge"]
+      },
+      "2027-06-23": {
+        phase: "BOARD EXAM",
+        title: "COMLEX-USA Level 1 Exam Day!",
+        tasks: [
+          { type: "milestone", text: "8:00 AM: Crush COMLEX-USA Level 1 at Prometric — you are ready!" }
+        ],
+        flow: ["8:00 AM: COMLEX-USA Level 1 Exam Day!"]
+      }
+    };
+
+    function toDateKey(year, monthIndex, day) {
+      return `${year}-${String(monthIndex + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    }
+
+    function getActiveCrunchMap() {
+      const days = Number(userProfile.crunchDays ?? 3);
+      const map = {};
+      if (days <= 0) return map;
+      WRITTEN_EXAM_ANCHORS.forEach(anchor => {
+        for (let b = 1; b <= days; b++) {
+          map[addDays(anchor.examDate, -b)] = anchor.label;
+        }
+      });
+      return map;
+    }
+
+    function addDays(dateKey, delta) {
+      const [y, m, d] = dateKey.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + delta));
+      return toDateKey(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate());
+    }
+
+    function formatHumanDate(dateKey) {
+      const [y, m, d] = dateKey.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return dt.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "UTC"
+      });
+    }
+
+    function getSpringBlockLectureDetails(dateKey, dow) {
+      // Block 1 (Jan 4 – Feb 17): Individual course slots across Endo, Repro/GU, Integ, OPP IV & EPC IV
+      if (dateKey <= "2027-02-17") {
+        const blockLabel = "Block 1 • Endo / Repro / Integ / OPP IV / EPC IV";
+        const byDay = {
+          1: {
+            title: "Monday Classes: Endocrine, Reproductive/GU & Integumentary",
+            lectureItems: [
+              "Endocrine Lecture",
+              "Reproductive/GU Lecture",
+              "Integumentary Lecture"
+            ],
+            lab: "Afternoon: Review Endocrine, Repro/GU & Integumentary objectives",
+            flow: ["Morning: Endocrine, Reproductive/GU & Integumentary Lectures", "1:30 PM – 4:00 PM: Consolidate lecture notes"]
+          },
+          2: {
+            title: "Tuesday Classes: Integumentary, Reproductive/GU, OPP IV & Endocrine",
+            lectureItems: [
+              "Integumentary Lecture",
+              "Reproductive/GU Lecture",
+              "OPP IV Lecture",
+              "Endocrine Lecture"
+            ],
+            lab: "1:00 PM – 4:00 PM: OPP IV OMM Lab (Sacrum, Pelvis & Viscerosomatics)",
+            flow: ["Morning: Integumentary, Repro/GU, OPP IV & Endocrine Lectures", "1:00 PM – 4:00 PM: OPP IV OMM Lab"]
+          },
+          3: {
+            title: "Wednesday Classes: Reproductive/GU, Endocrine & Integumentary",
+            lectureItems: [
+              "Reproductive/GU Lecture",
+              "Endocrine Lecture",
+              "Integumentary Lecture"
+            ],
+            lab: null,
+            flow: ["Morning: Reproductive/GU, Endocrine & Integumentary Lectures", `3:30 PM: Complete ${weeklyPqGoal} Spring BSOPC PQs`]
+          },
+          4: {
+            title: "Thursday Classes: EPC IV, Integumentary, Endocrine & Reproductive/GU",
+            lectureItems: [
+              "EPC IV Clinical Lecture",
+              "Integumentary Lecture",
+              "Endocrine Lecture",
+              "Reproductive/GU Lecture"
+            ],
+            lab: "1:00 PM – 4:30 PM: EPC IV Physical Exam / Standardized Patient Lab",
+            flow: ["Morning: EPC IV, Integumentary, Endocrine & Repro/GU Lectures", "1:00 PM – 4:30 PM: EPC IV Clinical Lab"]
+          },
+          5: {
+            title: "Friday Classes: Endocrine, Reproductive/GU & Integumentary",
+            lectureItems: [
+              "Endocrine Lecture",
+              "Reproductive/GU Lecture",
+              "Integumentary Clinical Case Session"
+            ],
+            lab: "Afternoon: Review week's high-yield tables across Endo, Repro/GU & Integ",
+            flow: ["Morning: Endocrine, Repro/GU & Integumentary Wrap-Up", "1:30 PM – 3:30 PM: Weekly objective check"]
+          }
+        };
+        return { blockLabel, ...(byDay[dow] || byDay[1]) };
+      }
+
+      // Block 2 (Feb 18 – Apr 21): Individual course slots across Repro/GU, Gastro, Beh Med, OPP IV & EPC IV
+      const blockLabel = "Block 2 • Repro / Gastro / Beh Med / OPP IV / EPC IV";
+      const byDay = {
+        1: {
+          title: "Monday Classes: Gastroenterology, Reproductive/GU & Behavioral Medicine",
+          lectureItems: [
+            "Gastroenterology Lecture",
+            "Reproductive/GU Lecture",
+            "Behavioral Medicine Lecture"
+          ],
+          lab: "Afternoon: Review GI physiology/pathology & Repro/GU objectives",
+          flow: ["Morning: Gastroenterology, Reproductive/GU & Behavioral Medicine Lectures", "1:30 PM – 4:00 PM: Consolidate GI & Repro notes"]
+        },
+        2: {
+          title: "Tuesday Classes: Behavioral Medicine, Reproductive/GU, OPP IV & Gastroenterology",
+          lectureItems: [
+            "Behavioral Medicine Lecture",
+            "Reproductive/GU Lecture",
+            "OPP IV Lecture",
+            "Gastroenterology Lecture"
+          ],
+          lab: "1:00 PM – 4:00 PM: OPP IV OMM Lab (Cranial, Counterstrain & Lymphatics)",
+          flow: ["Morning: Behavioral Medicine, Repro/GU, OPP IV & Gastro Lectures", "1:00 PM – 4:00 PM: OPP IV OMM Lab"]
+        },
+        3: {
+          title: "Wednesday Classes: Reproductive/GU, Gastroenterology & Behavioral Medicine",
+          lectureItems: [
+            "Reproductive/GU Lecture",
+            "Gastroenterology Lecture",
+            "Behavioral Medicine Lecture"
+          ],
+          lab: null,
+          flow: ["Morning: Reproductive/GU, Gastroenterology & Behavioral Medicine Lectures", `3:30 PM: Complete ${weeklyPqGoal} Spring BSOPC PQs`]
+        },
+        4: {
+          title: "Thursday Classes: EPC IV, Behavioral Medicine, Gastroenterology & Reproductive/GU",
+          lectureItems: [
+            "EPC IV Clinical Lecture",
+            "Behavioral Medicine Lecture",
+            "Gastroenterology Lecture",
+            "Reproductive/GU Lecture"
+          ],
+          lab: "1:00 PM – 4:30 PM: EPC IV Clinical Reasoning & OSCE Prep Lab",
+          flow: ["Morning: EPC IV, Behavioral Medicine, Gastro & Repro/GU Lectures", "1:00 PM – 4:30 PM: EPC IV Clinical Lab"]
+        },
+        5: {
+          title: "Friday Classes: Gastroenterology, Behavioral Medicine & Reproductive/GU",
+          lectureItems: [
+            "Gastroenterology Lecture",
+            "Behavioral Medicine Lecture",
+            "Reproductive/GU Clinical Case Session"
+          ],
+          lab: "Afternoon: Review GI/Psych pharm & high-yield exam objectives",
+          flow: ["Morning: Gastroenterology, Behavioral Medicine & Repro Wrap-Up", "1:30 PM – 3:30 PM: Weekly objective consolidation"]
+        }
+      };
+      return { blockLabel, ...(byDay[dow] || byDay[1]) };
+    }
+
+    function getDayPlan(dateKey) {
+      let phase = "";
+      let title = "";
+      let tasks = [];
+      let flow = [];
+
+      const base = BASE_EVENTS[dateKey];
+      if (base) {
+        phase = base.phase;
+        title = base.title;
+        tasks = base.tasks.map(t => ({ ...t }));
+        flow = [...base.flow];
+      }
+
+      const crunchMap = getActiveCrunchMap();
+      if (crunchMap[dateKey]) {
+        const targetExam = crunchMap[dateKey];
+        const cDays = Number(userProfile.crunchDays ?? 3);
+        if (!phase) phase = "Exam Crunch";
+        if (!title) title = `Exam Crunch: ${targetExam}`;
+        tasks.unshift({
+          type: "crunch",
+          text: `${cDays}-Day Exam Crunch: Focus 100% on ${targetExam} — extra board prep paused`
+        });
+        flow.unshift(`All Day: Dedicated ${targetExam} focus`);
+      }
+
+      customOsces.forEach(item => {
+        if (item.date === dateKey) {
+          if (!phase) phase = "Confirmed Event";
+          if (!title) title = item.title;
+          tasks.unshift({
+            type: item.category || "osce",
+            text: `${item.time ? item.time + ": " : ""}${item.title}`
+          });
+          flow.unshift(`${item.time || "Scheduled"}: ${item.title}`);
+        } else if (item.bufferDays > 0) {
+          for (let b = 1; b <= item.bufferDays; b++) {
+            if (addDays(item.date, -b) === dateKey) {
+              if (!phase) phase = "Focus Buffer";
+              if (!title) title = `Focus Buffer: ${item.title}`;
+              tasks.unshift({
+                type: "crunch",
+                text: `Focus Buffer (${item.bufferDays}d): Prep for ${item.title} (${item.date}) — extra board prep paused`
+              });
+            }
+          }
+        }
+      });
+
+      if (!hideTbdPlaceholders && TENTATIVE_OSCE_DATES[dateKey]) {
+        tasks.push({ type: "osce", text: TENTATIVE_OSCE_DATES[dateKey] });
+      }
+
+      if (!base && tasks.length === 0) {
+        const [y, m, d] = dateKey.split("-").map(Number);
+        const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+
+        if (dateKey >= "2026-12-03" && dateKey <= "2026-12-04") {
+          phase = "Rest";
+          title = "Post-Finals Decompression";
+          tasks.push({ type: "rest", text: "Rest & recharge after Respiratory & OPP III/EPC III finals" });
+        } else if (dateKey >= "2026-12-12" && dateKey <= "2026-12-13") {
+          phase = "Pre-Remediation";
+          title = "Organize Remediation Exam 1 Notes";
+          tasks.push({ type: "content", text: "Gather Remediation Exam 1 lectures & practice questions for Mon–Wed crunch" });
+        } else if (dateKey >= "2026-12-18" && dateKey <= "2026-12-19") {
+          phase = "Rest";
+          title = "Post-Remediation Decompression";
+          tasks.push({ type: "rest", text: "Off day after Remediation Exam 1" });
+        } else if (dateKey >= "2026-12-24" && dateKey <= "2026-12-26") {
+          phase = "Holiday";
+          title = "Christmas Holiday Rest";
+          tasks.push({ type: "rest", text: "Holiday rest — zero mandatory study tasks" });
+        } else if (dateKey === "2026-12-31" || (dateKey >= "2027-01-01" && dateKey <= "2027-01-03")) {
+          phase = "Reset";
+          title = "New Year Rest & Spring Setup";
+          tasks.push({ type: "rest", text: "Rest & prep workspace for Jan 4 Spring Kickoff" });
+        } else if (dateKey >= "2027-01-05" && dateKey <= "2027-04-20") {
+          const springInfo = getSpringBlockLectureDetails(dateKey, dow);
+          phase = springInfo.blockLabel;
+          if (dow === 0) {
+            title = "Sunday Reset & PQ Check-In";
+            tasks.push({ type: "rest", text: `Rest, meal prep & verify weekly BSOPC PQ quota (${springInfo.blockLabel})` });
+          } else if (dow === 3) {
+            title = springInfo.title;
+            springInfo.lectureItems.forEach(lec => tasks.push({ type: "lecture", text: lec }));
+            tasks.push({
+              type: "qbank",
+              text: `Spring Weekly PQ Quota: Complete ${weeklyPqGoal} TrueLearn/UWorld Qs for BSOPC E-Module`,
+              isSpringPqWeek: true
+            });
+            flow = springInfo.flow;
+          } else if (dow === 6) {
+            title = "Saturday Block Review & OMM";
+            tasks.push({ type: "content", text: `Review week's ${springInfo.blockLabel} decks + 25 OMM Quizlet cards (if not in Exam Crunch)` });
+            flow = ["Morning: Review week's lecture objectives", "Afternoon: 25 OMM Quizlet cards"];
+          } else {
+            title = springInfo.title;
+            springInfo.lectureItems.forEach(lec => tasks.push({ type: "lecture", text: lec }));
+            if (springInfo.lab) tasks.push({ type: "osce", text: springInfo.lab });
+            flow = springInfo.flow;
+          }
+        } else if (dateKey >= "2027-05-05" && dateKey <= "2027-05-22") {
+          phase = "Phase 2: PQ Sprint";
+          if (dow === 0) {
+            title = "Dedicated Rest / Half-Day Catch-Up";
+            tasks.push({ type: "rest", text: "Full rest day (or optional 1-hour starred Quizlet review)" });
+          } else if (dateKey === "2027-05-14") {
+            title = "Mid-Point Practice Assessment";
+            tasks.push({ type: "milestone", text: "8:00 AM: Full-length Practice Assessment (verify pacing & 450+ trajectory)" });
+            tasks.push({ type: "quizlet", text: "Evening: Review missed assessment concepts & add to QBank Misses deck" });
+          } else {
+            title = "Timed QBank Blocks (80–120 Qs)";
+            tasks.push({ type: "qbank", text: "8:00 AM: 2 × 40 Timed Random Blocks (TrueLearn/UWorld) + review (80 Qs)", dedQCount: 80 });
+            tasks.push({ type: "qbank", text: "2:00 PM: 1 × 40 Timed Targeted Block on weakest COMSAE systems (40 Qs)", dedQCount: 40 });
+            tasks.push({ type: "quizlet", text: "3:45 PM: Drill starred OMM, Mehlman Arrows, Risk Factors & QBank Misses deck" });
+            flow = [
+              "8:00 AM – 1:00 PM: 2 × 40 Timed Blocks + Deep Review",
+              "2:00 PM – 3:30 PM: 1 × 40 Targeted Weak-System Block",
+              "3:45 PM – 5:00 PM: Starred Quizlet & OMM Recall"
+            ];
+          }
+        } else if (dateKey >= "2027-05-25" && dateKey <= "2027-06-22") {
+          phase = "June Flex Window";
+          if (dow === 0) {
+            title = "Sunday Rest & Recharge";
+            tasks.push({ type: "rest", text: "Full day off — protect stamina ahead of test day" });
+          } else {
+            title = "Cleared Polish / Weak-Bar QBank + OMM";
+            tasks.push({ type: "qbank", text: "8:00 AM: 2 × 40 Timed TrueLearn/UWorld Blocks (80 Qs) + review", dedQCount: 80 });
+            tasks.push({ type: "quizlet", text: "1:30 PM: OMM Viscerosomatics/Chapman/Sacrum + Mehlman Arrows + QBank Misses" });
+            flow = ["8:00 AM – 12:30 PM: 2 × 40 Timed QBank Blocks", "1:30 PM – 3:30 PM: High-Yield OMM & Quizlet Polish"];
+          }
+        }
+      }
+
+      const dayCustomTodos = customTodos[dateKey] || [];
+      dayCustomTodos.forEach(td => {
+        tasks.push({
+          type: td.type || "content",
+          text: td.text,
+          isCustomTodo: true,
+          customTodoId: td.id
+        });
+      });
+
+      const finalizedTasks = tasks
+        .map((t, idx) => ({
+          ...t,
+          id: t.customTodoId ? `ctodo-${t.customTodoId}` : `${dateKey}-task-${idx}`
+        }))
+        .filter(t => !hiddenTasks[t.id]);
+
+      return {
+        dateKey,
+        phase: phase || "Plan",
+        title: title || formatHumanDate(dateKey),
+        tasks: finalizedTasks,
+        flow: flow.length > 0 ? flow : ["Flexible self-paced schedule"]
+      };
+    }
+
+    // =========================================================================
+    // 2. MACBOOK <-> IPAD CLOUD SYNC + LOCAL STORAGE
+    // =========================================================================
+    function updateSyncStatusUI(state, label) {
+      const text = document.getElementById("sync-status-label");
+      if (!text) return;
+      text.textContent = label || "LMU-DCOM OMS-2";
+    }
+
+      function loadStateFromLocal() {
+      try {
+        isLoggedIn = localStorage.getItem(LOGGED_IN_FLAG_STORAGE) === "true";
+        const savedKey = localStorage.getItem(SYNC_KEY_STORAGE);
+        if (savedKey) syncKey = savedKey;
+
+        if (isLoggedIn) {
+          const syncInput = document.getElementById("sync-key-input");
+          if (syncInput) syncInput.value = syncKey;
+          const raw = localStorage.getItem(LOCAL_STATE_PREFIX + syncKey);
+          if (raw) {
+            const data = JSON.parse(raw);
+            completedTasks = data.completedTasks || {};
+            customOsces = data.customOsces || [];
+            customTodos = data.customTodos || {};
+            hiddenTasks = data.hiddenTasks || {};
+            customDeckUrls = data.customDeckUrls || {};
+            if (data.userProfile) userProfile = { ...userProfile, ...data.userProfile };
+            if (typeof data.weeklyPqGoal === "number") weeklyPqGoal = data.weeklyPqGoal;
+            if (typeof data.hideTbdPlaceholders === "boolean") hideTbdPlaceholders = data.hideTbdPlaceholders;
+          }
+        }
+      } catch (e) {}
+      const pqInput = document.getElementById("weekly-pq-goal-input");
+      if (pqInput) pqInput.value = weeklyPqGoal;
+      const tbdCheckbox = document.getElementById("hide-tbd-osce-checkbox");
+      if (tbdCheckbox) tbdCheckbox.checked = hideTbdPlaceholders;
+      applyProfileToUI();
+    }
+
+    function applyProfileToUI() {
+      const firstName = (userProfile.name || "").trim();
+      const lowerName = firstName.toLowerCase();
+      const initials = (firstName.slice(0, 2) || "JO").toUpperCase();
+      const tacticMeta = TACTIC_CONFIG[userProfile.tactic] || TACTIC_CONFIG["content-first"];
+      const cDays = Number(userProfile.crunchDays ?? 3);
+
+      if (!isLoggedIn) {
+        document.title = "COMLEX-USA Level 1 • Studio Study Desk";
+        document.getElementById("desk-owner-title").innerHTML = `<span>login</span><span class="inline-block w-2 h-2 bg-red-500 mx-0.5"></span><span class="text-zinc-500 dark:text-zinc-300">0</span>`;
+        document.getElementById("user-avatar-badge").innerHTML = `<span>JO</span><span class="inline-block w-1.5 h-1.5 bg-red-500 ml-0.5 mb-1"></span>`;
+        document.getElementById("desk-tactic-badge").textContent = "Tap login▪0 to personalize";
+        document.getElementById("personal-tactic-summary").textContent = tacticMeta.summary;
+        const summaryEl = document.getElementById("active-account-summary");
+        if (summaryEl) summaryEl.textContent = "Not logged in";
+
+        const nameInput = document.getElementById("profile-name-input");
+        if (nameInput) nameInput.value = "";
+        const keyInput = document.getElementById("sync-key-input");
+        if (keyInput) keyInput.value = "";
+        const pinInput = document.getElementById("profile-pin-input");
+        if (pinInput) pinInput.value = "";
+        const startSel = document.getElementById("profile-start-month");
+        if (startSel) startSel.value = "2027-01";
+        const crunchSel = document.getElementById("profile-crunch-days");
+        if (crunchSel) crunchSel.value = "3";
+        const boardInput = document.getElementById("profile-board-date");
+        if (boardInput) boardInput.value = "2027-06-23";
+        const tacticSel = document.getElementById("profile-tactic-select");
+        if (tacticSel) tacticSel.value = "content-first";
+
+        updateBoardsCountdownPill();
+        return;
+      }
+
+      document.title = `${firstName}’s COMLEX-USA Level 1 • Studio Study Desk`;
+      document.getElementById("desk-owner-title").innerHTML = `<span>${lowerName}</span><span class="inline-block w-2 h-2 bg-red-500 mx-0.5"></span><span class="text-zinc-500 dark:text-zinc-300">0</span>`;
+      document.getElementById("user-avatar-badge").innerHTML = `<span>${initials}</span><span class="inline-block w-1.5 h-1.5 bg-red-500 ml-0.5 mb-1"></span>`;
+      document.getElementById("desk-tactic-badge").textContent = `${tacticMeta.label} • ${cDays}d Crunch`;
+      document.getElementById("personal-tactic-summary").textContent = tacticMeta.summary;
+
+      const summaryEl = document.getElementById("active-account-summary");
+      if (summaryEl) summaryEl.textContent = `${firstName} (@${syncKey})`;
+
+      const nameInput = document.getElementById("profile-name-input");
+      if (nameInput) nameInput.value = firstName;
+      const keyInput = document.getElementById("sync-key-input");
+      if (keyInput) keyInput.value = syncKey;
+      const pinInput = document.getElementById("profile-pin-input");
+      if (pinInput) pinInput.value = userProfile.pin || "";
+      const startSel = document.getElementById("profile-start-month");
+      if (startSel) startSel.value = userProfile.startMonth || "2026-12";
+      const crunchSel = document.getElementById("profile-crunch-days");
+      if (crunchSel) crunchSel.value = String(cDays);
+      const boardInput = document.getElementById("profile-board-date");
+      if (boardInput) boardInput.value = userProfile.boardDate || "2027-06-23";
+      const tacticSel = document.getElementById("profile-tactic-select");
+      if (tacticSel) tacticSel.value = userProfile.tactic || "content-first";
+
+      updateBoardsCountdownPill();
+    }
+
+    function updateBoardsCountdownPill() {
+      const pill = document.getElementById("boards-countdown-pill");
+      if (!pill) return;
+      const targetStr = userProfile.boardDate || "2027-06-23";
+      const [y, m, d] = targetStr.split("-").map(Number);
+      const targetDate = new Date(Date.UTC(y, m - 1, d));
+      const now = new Date();
+      const todayUtc = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+      const diffDays = Math.max(0, Math.round((targetDate - todayUtc) / 86400000));
+      pill.textContent = `${m}/${d} BOARDS: ${diffDays}D`;
+    }
+
+    function getSavedAccountsMap() {
+      try {
+        return JSON.parse(localStorage.getItem(SAVED_ACCOUNTS_STORAGE) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function recordSavedAccount(handle, profile) {
+      try {
+        const map = getSavedAccountsMap();
+        map[handle] = {
+          name: profile.name || handle,
+          pin: profile.pin || "",
+          startMonth: profile.startMonth || "2027-01",
+          crunchDays: Number(profile.crunchDays ?? 3),
+          boardDate: profile.boardDate || "2027-06-23",
+          tactic: profile.tactic || "content-first"
+        };
+        localStorage.setItem(SAVED_ACCOUNTS_STORAGE, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function saveStateToStorage(skipCloud = false) {
+      const payload = {
+        userProfile,
+        completedTasks,
+        customOsces,
+        customTodos,
+        hiddenTasks,
+        customDeckUrls,
+        weeklyPqGoal,
+        hideTbdPlaceholders,
+        updatedAt: Date.now()
+      };
+      try {
+        localStorage.setItem(LOCAL_STATE_PREFIX + syncKey, JSON.stringify(payload));
+        recordSavedAccount(syncKey, userProfile);
+      } catch (e) {}
+
+      if (!skipCloud && firebaseDb && !isApplyingRemoteUpdate) {
+        clearTimeout(cloudSaveTimer);
+        cloudSaveTimer = setTimeout(async () => {
+          try {
+            const appId = typeof __app_id !== "undefined" ? __app_id : "jordyn-comlex-desk";
+            const ref = doc(firebaseDb, "artifacts", appId, "public", "data", "study_desks", syncKey);
+            await setDoc(ref, payload, { merge: true });
+          } catch (err) {}
+        }, 400);
+      }
+    }
+
+    async function fetchAccountPayload(handle) {
+      try {
+        const localRaw = localStorage.getItem(LOCAL_STATE_PREFIX + handle);
+        if (localRaw) return JSON.parse(localRaw);
+      } catch (e) {}
+
+      if (firebaseDb) {
+        try {
+          const appId = typeof __app_id !== "undefined" ? __app_id : "jordyn-comlex-desk";
+          const ref = doc(firebaseDb, "artifacts", appId, "public", "data", "study_desks", handle);
+          const snap = await getDoc(ref);
+          if (snap.exists()) return snap.data();
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    function subscribeToSyncKey(key) {
+      if (activeSnapshotUnsub) {
+        activeSnapshotUnsub();
+        activeSnapshotUnsub = null;
+      }
+      if (!firebaseDb) return;
+      try {
+        const appId = typeof __app_id !== "undefined" ? __app_id : "jordyn-comlex-desk";
+        const ref = doc(firebaseDb, "artifacts", appId, "public", "data", "study_desks", key);
+        activeSnapshotUnsub = onSnapshot(ref, (snap) => {
+          if (!snap.exists()) return;
+          const data = snap.data();
+          isApplyingRemoteUpdate = true;
+          if (data.userProfile) userProfile = { ...userProfile, ...data.userProfile };
+          if (data.completedTasks) completedTasks = data.completedTasks;
+          if (data.customOsces) customOsces = data.customOsces;
+          if (data.customTodos) customTodos = data.customTodos;
+          if (data.hiddenTasks) hiddenTasks = data.hiddenTasks;
+          if (data.customDeckUrls) customDeckUrls = data.customDeckUrls;
+          if (typeof data.weeklyPqGoal === "number") weeklyPqGoal = data.weeklyPqGoal;
+          if (typeof data.hideTbdPlaceholders === "boolean") hideTbdPlaceholders = data.hideTbdPlaceholders;
+          try {
+            localStorage.setItem(LOCAL_STATE_PREFIX + key, JSON.stringify(data));
+          } catch (e) {}
+          applyProfileToUI();
+          refreshAllViews();
+          isApplyingRemoteUpdate = false;
+        });
+      } catch (err) {}
+    }
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config !== "undefined" && __firebase_config) {
+          const cfg = typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
+          const app = initializeApp(cfg);
+          const auth = getAuth(app);
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+          firebaseUser = auth.currentUser;
+          firebaseDb = getFirestore(app);
+          subscribeToSyncKey(syncKey);
+        }
+      } catch (err) {}
+    }
+
+    // =========================================================================
+    // 3. CALENDAR & DAILY BREAKDOWN RENDERING
+    // =========================================================================
+    const DOT_COLORS = {
+      lecture: "bg-teal-400",
+      content: "bg-amber-400",
+      quizlet: "bg-violet-400",
+      qbank: "bg-sky-400",
+      crunch: "bg-orange-500",
+      exam: "bg-red-500",
+      osce: "bg-red-500",
+      milestone: "bg-white border border-zinc-400",
+      rest: "bg-emerald-400"
+    };
+
+    function renderDotCalendar() {
+      const monthObj = MONTHS_CONFIG.find(m => m.key === activeMonthKey) || MONTHS_CONFIG[0];
+      document.getElementById("calendar-month-title").textContent = monthObj.title;
+      document.getElementById("calendar-month-subtitle").textContent = monthObj.subtitle;
+
+      document.querySelectorAll(".month-pill").forEach(btn => {
+        const isActive = btn.dataset.month === activeMonthKey;
+        btn.className = isActive
+          ? "month-pill studio-btn px-3.5 py-1.5 rounded-xl text-xs font-bold neon-green-btn cursor-pointer"
+          : "month-pill studio-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/95 dark:bg-zinc-900/90 text-zinc-800 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-700 cursor-pointer";
+      });
+
+      const grid = document.getElementById("dot-calendar-grid");
+      grid.innerHTML = "";
+
+      const firstDow = new Date(Date.UTC(monthObj.year, monthObj.monthIndex, 1)).getUTCDay();
+      const daysInMonth = new Date(Date.UTC(monthObj.year, monthObj.monthIndex + 1, 0)).getUTCDate();
+
+      for (let i = 0; i < firstDow; i++) {
+        const empty = document.createElement("div");
+        empty.className = "h-14 sm:h-16 rounded-xl bg-zinc-100/40 dark:bg-zinc-900/30";
+        grid.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dKey = toDateKey(monthObj.year, monthObj.monthIndex, day);
+        const plan = getDayPlan(dKey);
+        const isSelected = dKey === selectedDateKey;
+        const allDone = plan.tasks.length > 0 && plan.tasks.every(t => completedTasks[t.id]);
+
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = isSelected
+          ? "h-14 sm:h-16 rounded-xl p-1.5 sm:p-2 flex flex-col justify-between items-start bg-zinc-950 text-white border-2 border-red-500 shadow-lg transition-all cursor-pointer"
+          : "h-14 sm:h-16 rounded-xl p-1.5 sm:p-2 flex flex-col justify-between items-start bg-zinc-100/90 dark:bg-zinc-900/75 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-300/80 dark:border-zinc-800 transition-all cursor-pointer";
+
+        const topRow = document.createElement("div");
+        topRow.className = "w-full flex items-center justify-between";
+        const numSpan = document.createElement("span");
+        numSpan.className = isSelected
+          ? "font-mono text-xs sm:text-sm font-bold text-white"
+          : "font-mono text-xs sm:text-sm font-bold text-zinc-800 dark:text-zinc-200";
+        numSpan.textContent = day;
+        topRow.appendChild(numSpan);
+
+        if (allDone) {
+          const check = document.createElement("span");
+          check.className = "text-[10px] font-bold text-emerald-400";
+          check.textContent = "✓";
+          topRow.appendChild(check);
+        }
+
+        const dotsRow = document.createElement("div");
+        dotsRow.className = "flex flex-wrap items-center gap-1";
+        const uniqueTypes = [...new Set(plan.tasks.map(t => t.type))].slice(0, 4);
+        uniqueTypes.forEach(type => {
+          const dot = document.createElement("span");
+          dot.className = `w-2 h-2 rounded-full ${DOT_COLORS[type] || "bg-zinc-400"}`;
+          dotsRow.appendChild(dot);
+        });
+
+        cell.appendChild(topRow);
+        cell.appendChild(dotsRow);
+        cell.addEventListener("click", () => {
+          selectedDateKey = dKey;
+          renderDotCalendar();
+          renderDailyBreakdown();
+        });
+        grid.appendChild(cell);
+      }
+    }
+
+    function renderDailyBreakdown() {
+      const plan = getDayPlan(selectedDateKey);
+      document.getElementById("selected-phase-pill").textContent = plan.phase;
+      document.getElementById("selected-date-label").textContent = formatHumanDate(selectedDateKey);
+      document.getElementById("selected-day-title").textContent = plan.title;
+
+      const doneCount = plan.tasks.filter(t => completedTasks[t.id]).length;
+      document.getElementById("selected-progress-badge").textContent = `${doneCount}/${plan.tasks.length} DONE`;
+
+      const listEl = document.getElementById("game-plan-tasks");
+      listEl.innerHTML = "";
+
+      if (plan.tasks.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "p-4 rounded-xl bg-zinc-100 dark:bg-zinc-900 text-xs text-zinc-500 text-center";
+        empty.textContent = "No tasks scheduled for this day — add one below!";
+        listEl.appendChild(empty);
+      } else {
+        plan.tasks.forEach(task => {
+          const isDone = Boolean(completedTasks[task.id]);
+          const row = document.createElement("div");
+          row.className = `p-3 rounded-xl bg-zinc-100/90 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 flex items-start justify-between gap-2.5 ${isDone ? "task-done" : ""}`;
+
+          const left = document.createElement("label");
+          left.className = "flex items-start gap-2.5 flex-1 cursor-pointer min-w-0";
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = isDone;
+          cb.className = "mt-0.5 w-4 h-4 rounded-sm accent-red-500 cursor-pointer shrink-0";
+          cb.addEventListener("change", () => {
+            if (cb.checked) completedTasks[task.id] = true;
+            else delete completedTasks[task.id];
+            saveStateToStorage();
+            refreshAllViews();
+          });
+
+          const body = document.createElement("div");
+          body.className = "flex-1 min-w-0 space-y-1.5";
+
+          const textRow = document.createElement("div");
+          textRow.className = "flex items-center gap-2";
+
+          const dot = document.createElement("span");
+          dot.className = `w-2 h-2 rounded-full shrink-0 ${DOT_COLORS[task.type] || "bg-zinc-400"}`;
+
+          const txt = document.createElement("span");
+          txt.className = "text-xs font-semibold leading-snug text-zinc-900 dark:text-zinc-100";
+          txt.textContent = task.text;
+
+          textRow.appendChild(dot);
+          textRow.appendChild(txt);
+          body.appendChild(textRow);
+
+          const links = getTaskResourceLinks(task);
+          if (links.length > 0) {
+            const linkRow = document.createElement("div");
+            linkRow.className = "flex flex-wrap gap-1.5 pl-4";
+            links.forEach(lk => {
+              const a = document.createElement("a");
+              a.href = lk.url;
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              a.className = `inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-mono font-bold border ${lk.badgeClass}`;
+              a.textContent = lk.label;
+              a.addEventListener("click", (e) => e.stopPropagation());
+              linkRow.appendChild(a);
+            });
+            body.appendChild(linkRow);
+          }
+
+          left.appendChild(cb);
+          left.appendChild(body);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "w-6 h-6 rounded-lg text-zinc-400 hover:text-rose-500 hover:bg-rose-500/10 text-xs font-bold shrink-0 cursor-pointer";
+          delBtn.title = "Delete task";
+          delBtn.textContent = "✕";
+          delBtn.addEventListener("click", () => {
+            if (task.isCustomTodo && customTodos[selectedDateKey]) {
+              customTodos[selectedDateKey] = customTodos[selectedDateKey].filter(td => td.id !== task.customTodoId);
+            } else {
+              hiddenTasks[task.id] = true;
+            }
+            saveStateToStorage();
+            refreshAllViews();
+            showToast("Task deleted");
+          });
+
+          row.appendChild(left);
+          row.appendChild(delBtn);
+          listEl.appendChild(row);
+        });
+      }
+
+      const flowEl = document.getElementById("game-plan-flow");
+      flowEl.innerHTML = "";
+      plan.flow.forEach(step => {
+        const div = document.createElement("div");
+        div.className = "text-[11px] font-medium text-zinc-600 dark:text-zinc-300 flex items-center gap-2";
+        div.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0"></span><span>${step}</span>`;
+        flowEl.appendChild(div);
+      });
+    }
+
+    function renderDecksAndStats() {
+      const decksList = document.getElementById("master-decks-list");
+      decksList.innerHTML = "";
+      QUIZLET_DECK_CATALOG.forEach(deck => {
+        const card = document.createElement("div");
+        card.className = "p-3.5 rounded-xl bg-zinc-100/90 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3";
+        card.innerHTML = `
+          <div class="min-w-0">
+            <div class="font-bold text-zinc-950 dark:text-white truncate">${deck.name}</div>
+            <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">${deck.cards} • Scheduled: ${deck.schedule}</div>
+          </div>
+          <a href="${getDeckUrl(deck.id)}" target="_blank" rel="noopener noreferrer" class="studio-btn px-3 py-1.5 rounded-lg bg-violet-500/20 text-violet-700 dark:text-violet-300 border border-violet-500/40 font-mono text-[11px] font-bold shrink-0">
+            Open Deck ↗
+          </a>
+        `;
+        decksList.appendChild(card);
+      });
+
+      const customList = document.getElementById("custom-osce-list");
+      customList.innerHTML = "";
+      if (customOsces.length === 0) {
+        customList.innerHTML = `<div class="text-[11px] text-zinc-500">No custom OSCEs or labs added yet.</div>`;
+      } else {
+        customOsces.forEach(ev => {
+          const item = document.createElement("div");
+          item.className = "p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2";
+          item.innerHTML = `
+            <div class="min-w-0">
+              <div class="font-bold truncate">${ev.title}</div>
+              <div class="text-[10px] font-mono text-zinc-500">${ev.date}${ev.time ? " • " + ev.time : ""}</div>
+            </div>
+          `;
+          const rm = document.createElement("button");
+          rm.type = "button";
+          rm.className = "px-2 py-1 rounded-lg text-rose-500 hover:bg-rose-500/10 font-bold cursor-pointer";
+          rm.textContent = "✕";
+          rm.addEventListener("click", () => {
+            customOsces = customOsces.filter(x => x.id !== ev.id);
+            saveStateToStorage();
+            refreshAllViews();
+          });
+          item.appendChild(rm);
+          customList.appendChild(item);
+        });
+      }
+
+      const doneCount = Object.keys(completedTasks).length;
+      const springDone = Object.keys(completedTasks).filter(k => k.startsWith("2027-01") || k.startsWith("2027-02") || k.startsWith("2027-03") || k.startsWith("2027-04")).length;
+      document.getElementById("stat-spring-pq-done").textContent = Math.min(14, springDone);
+      document.getElementById("stat-ded-q-done").textContent = (doneCount * 40).toLocaleString();
+      document.getElementById("stat-quizlet-cards").textContent = Math.min(TOTAL_QUIZLET_CARDS, doneCount * 65).toLocaleString();
+    }
+
+    function refreshAllViews() {
+      renderDotCalendar();
+      renderDailyBreakdown();
+      renderDecksAndStats();
+    }
+
+    // =========================================================================
+    // 4. MODALS, SMART AI PARSER & EXPORTS
+    // =========================================================================
+    function showToast(msg) {
+      const toast = document.getElementById("status-toast");
+      const text = document.getElementById("status-toast-text");
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add("hidden"), 2600);
+    }
+
+    window.selectAndOpenDate = function (dateKey) {
+      selectedDateKey = dateKey;
+      activeMonthKey = dateKey.slice(0, 7);
+      refreshAllViews();
+    };
+
+    function renderSavedAccountsChips() {
+      const list = document.getElementById("saved-accounts-list");
+      if (!list) return;
+      list.innerHTML = "";
+      const map = getSavedAccountsMap();
+      const entries = Object.entries(map);
+      if (entries.length === 0) {
+        list.innerHTML = `<span class="text-[11px] text-zinc-500 dark:text-zinc-400">Type your Username / Sync Handle below to log in, or switch to + Create Account.</span>`;
+        return;
+      }
+      entries.forEach(([handle, info]) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "studio-btn px-2.5 py-1 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-[11px] font-mono font-bold cursor-pointer";
+        chip.textContent = `${info.name || handle} (@${handle})`;
+        chip.addEventListener("click", () => {
+          document.getElementById("login-handle-input").value = handle;
+        });
+        list.appendChild(chip);
+      });
+    }
+
+    function setAccountModalMode(mode) {
+      document.querySelectorAll(".auth-mode-btn").forEach(btn => {
+        const active = btn.dataset.authMode === mode;
+        btn.className = active
+          ? "auth-mode-btn py-1.5 rounded-lg text-[11px] font-bold neon-green-btn cursor-pointer"
+          : "auth-mode-btn py-1.5 rounded-lg text-[11px] font-bold text-zinc-600 dark:text-zinc-300 cursor-pointer";
+      });
+      document.getElementById("sync-key-form").classList.toggle("hidden", mode !== "edit");
+      document.getElementById("account-login-form").classList.toggle("hidden", mode !== "login");
+      document.getElementById("account-signup-form").classList.toggle("hidden", mode !== "signup");
+      if (mode === "login") {
+        const handleInp = document.getElementById("login-handle-input");
+        const pinInp = document.getElementById("login-pin-input");
+        const errBox = document.getElementById("login-error-msg");
+        if (handleInp) handleInp.value = "";
+        if (pinInp) pinInp.value = "";
+        if (errBox) errBox.classList.add("hidden");
+        renderSavedAccountsChips();
+      }
+      if (mode === "signup") {
+        const sName = document.getElementById("signup-name-input");
+        const sHandle = document.getElementById("signup-handle-input");
+        const sPin = document.getElementById("signup-pin-input");
+        const sErr = document.getElementById("signup-error-msg");
+        if (sName) sName.value = "";
+        if (sHandle) {
+          sHandle.value = "";
+          delete sHandle.dataset.touched;
+        }
+        if (sPin) sPin.value = "";
+        if (sErr) sErr.classList.add("hidden");
+      }
+    }
+    window.openSyncModal = function (mode) {
+      applyProfileToUI();
+      const resolvedMode = mode || (isLoggedIn ? "edit" : "login");
+      setAccountModalMode(resolvedMode);
+      const modal = document.getElementById("sync-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+    window.closeSyncModal = function () {
+      const modal = document.getElementById("sync-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    window.openOsceModal = function () {
+      document.getElementById("osce-date-input").value = selectedDateKey;
+      const modal = document.getElementById("osce-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+    window.closeOsceModal = function () {
+      const modal = document.getElementById("osce-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    window.openAiModal = function () {
+      document.getElementById("ai-assistant-reply").classList.add("hidden");
+      const modal = document.getElementById("ai-assistant-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+    window.closeAiModal = function () {
+      const modal = document.getElementById("ai-assistant-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    window.openInstallModal = function () {
+      const modal = document.getElementById("install-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+    window.closeInstallModal = function () {
+      const modal = document.getElementById("install-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    window.openDeckLinksModal = function () {
+      const container = document.getElementById("deck-links-inputs");
+      container.innerHTML = "";
+      QUIZLET_DECK_CATALOG.forEach(deck => {
+        const wrap = document.createElement("div");
+        wrap.innerHTML = `
+          <label class="block font-bold mb-1">${deck.name}</label>
+          <input type="url" data-deck-id="${deck.id}" value="${customDeckUrls[deck.id] || ""}" placeholder="${deck.defaultUrl}" class="w-full px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 font-mono text-[11px]" />
+        `;
+        container.appendChild(wrap);
+      });
+      const modal = document.getElementById("deck-links-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+    window.closeDeckLinksModal = function () {
+      const modal = document.getElementById("deck-links-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    function parseNaturalDate(text) {
+      const iso = text.match(/\b(202[67])-(\d{1,2})-(\d{1,2})\b/);
+      if (iso) {
+        return `${iso[1]}-${String(iso[2]).padStart(2, "0")}-${String(iso[3]).padStart(2, "0")}`;
+      }
+      const months = {
+        jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3,
+        apr: 4, april: 4, may: 5, jun: 6, june: 6, dec: 12, december: 12
+      };
+      const named = text.match(/\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(202[67]))?\b/i);
+      if (named) {
+        const m = months[named[1].toLowerCase()];
+        const d = Number(named[2]);
+        const y = named[3] ? Number(named[3]) : (m === 12 ? 2026 : 2027);
+        return toDateKey(y, m - 1, d);
+      }
+      const slash = text.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(202[67]|2[67]))?\b/);
+      if (slash) {
+        const m = Number(slash[1]);
+        const d = Number(slash[2]);
+        let y = slash[3] ? Number(slash[3]) : (m === 12 ? 2026 : 2027);
+        if (y < 100) y += 2000;
+        return toDateKey(y, m - 1, d);
+      }
+      return null;
+    }
+
+    function runAiAssistantUpdate(rawInput) {
+      const lines = rawInput.split(/\n+/).map(l => l.trim()).filter(Boolean);
+      const addedSummaries = [];
+
+      lines.forEach(line => {
+        const dateKey = parseNaturalDate(line) || selectedDateKey;
+        const timeMatch = line.match(/\b(\d{1,2}(?::\d{2})?\s*(?:am|pm))\b/i);
+        const time = timeMatch ? timeMatch[1].toUpperCase() : "";
+        const bufMatch = line.match(/(\d)\s*-?\s*day\s*(?:focus\s*)?buffer/i);
+        const bufferDays = bufMatch ? Number(bufMatch[1]) : 0;
+
+        let category = "content";
+        if (/osce|lab|practical/i.test(line)) category = "osce";
+        else if (/exam|final|comsae/i.test(line)) category = "exam";
+        else if (/quizlet|deck|cards/i.test(line)) category = "quizlet";
+        else if (/truelearn|uworld|qbank|pq/i.test(line)) category = "qbank";
+
+        let cleanTitle = line
+          .replace(/^[-•*]\s*/, "")
+          .replace(/^add\s+/i, "")
+          .replace(/\bwith\s+a?\s*\d\s*-?\s*day\s*(?:focus\s*)?buffer\b/i, "")
+          .replace(/\(\s*\d\s*-?\s*day\s*(?:focus\s*)?buffer\s*\)/i, "")
+          .replace(/\bon\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|dec(?:ember)?)\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s*202[67])?/i, "")
+          .replace(/\bon\s+202[67]-\d{1,2}-\d{1,2}/i, "")
+          .replace(/\bon\s+\d{1,2}\/\d{1,2}(?:\/\d{2,4})?/i, "")
+          .replace(/\bat\s+\d{1,2}(?::\d{2})?\s*(?:am|pm)\b/i, "")
+          .trim();
+
+        if (!cleanTitle) cleanTitle = line;
+
+        if (category === "osce" || category === "exam" || bufferDays > 0) {
+          customOsces.push({
+            id: String(Date.now() + Math.random()),
+            title: cleanTitle,
+            date: dateKey,
+            time,
+            category,
+            bufferDays
+          });
+        } else {
+          if (!customTodos[dateKey]) customTodos[dateKey] = [];
+          customTodos[dateKey].push({
+            id: String(Date.now() + Math.random()),
+            text: time ? `${time}: ${cleanTitle}` : cleanTitle,
+            type: category
+          });
+        }
+
+        selectedDateKey = dateKey;
+        activeMonthKey = dateKey.slice(0, 7);
+        addedSummaries.push(`• ${cleanTitle} (${dateKey}${bufferDays ? `, ${bufferDays}d buffer` : ""})`);
+      });
+
+      saveStateToStorage();
+      refreshAllViews();
+
+      const replyEl = document.getElementById("ai-assistant-reply");
+      replyEl.innerHTML = `Added to your calendar:<br>${addedSummaries.join("<br>")}`;
+      replyEl.classList.remove("hidden");
+      showToast(`Updated ${addedSummaries.length} item(s)`);
+    }
+
+    function parseBulkScheduleText(raw) {
+      let count = 0;
+      raw.split(/\r?\n/).forEach(line => {
+        const trimmed = line.trim();
+        if (!trimmed) return;
+        const parts = trimmed.split("|").map(p => p.trim());
+        if (parts.length >= 2) {
+          const date = parseNaturalDate(parts[0]);
+          if (date) {
+            const time = parts.length >= 3 ? parts[1] : "";
+            const title = parts.length >= 3 ? parts[2] : parts[1];
+            customOsces.push({ id: String(Date.now() + Math.random()), title, date, time, category: "osce", bufferDays: 2 });
+            count++;
+          }
+        }
+      });
+      return count;
+    }
+
+    function exportIcsCalendar() {
+      const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//COMLEX Studio Desk//EN"];
+      MONTHS_CONFIG.forEach(m => {
+        const days = new Date(Date.UTC(m.year, m.monthIndex + 1, 0)).getUTCDate();
+        for (let d = 1; d <= days; d++) {
+          const dKey = toDateKey(m.year, m.monthIndex, d);
+          const plan = getDayPlan(dKey);
+          if (plan.tasks.length > 0) {
+            const compact = dKey.replace(/-/g, "");
+            lines.push("BEGIN:VEVENT");
+            lines.push(`UID:${compact}-comlex@studiodesk`);
+            lines.push(`DTSTART;VALUE=DATE:${compact}`);
+            lines.push(`SUMMARY:${plan.title.replace(/,/g, "\\,")}`);
+            lines.push(`DESCRIPTION:${plan.tasks.map(t => t.text).join("\\n").replace(/,/g, "\\,")}`);
+            lines.push("END:VEVENT");
+          }
+        }
+      });
+      lines.push("END:VCALENDAR");
+      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${(userProfile.name || "Jordyn").replace(/\s+/g, "_")}_COMLEX_2027.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // 5. EVENT LISTENERS & BOOTSTRAP
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      loadStateFromLocal();
+      activeMonthKey = userProfile.startMonth || "2026-12";
+      selectedDateKey = activeMonthKey + "-01";
+      refreshAllViews();
+      initCloudSync();
+
+      document.querySelectorAll(".main-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.tab;
+          document.getElementById("view-desk").classList.toggle("hidden", target !== "desk");
+          document.getElementById("view-decks").classList.toggle("hidden", target !== "decks");
+          document.querySelectorAll(".main-tab-btn").forEach(b => {
+            const active = b.dataset.tab === target;
+            b.className = active
+              ? "main-tab-btn px-4 py-1.5 rounded-lg text-xs font-bold neon-green-btn shadow-2xs transition-all cursor-pointer"
+              : "main-tab-btn px-4 py-1.5 rounded-lg text-xs font-bold text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-all cursor-pointer";
+          });
+        });
+      });
+
+      document.querySelectorAll(".month-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeMonthKey = btn.dataset.month;
+          selectedDateKey = activeMonthKey + "-01";
+          refreshAllViews();
+        });
+      });
+
+      document.getElementById("prev-month-btn").addEventListener("click", () => {
+        const idx = MONTHS_CONFIG.findIndex(m => m.key === activeMonthKey);
+        if (idx > 0) {
+          activeMonthKey = MONTHS_CONFIG[idx - 1].key;
+          selectedDateKey = activeMonthKey + "-01";
+          refreshAllViews();
+        }
+      });
+
+      document.getElementById("next-month-btn").addEventListener("click", () => {
+        const idx = MONTHS_CONFIG.findIndex(m => m.key === activeMonthKey);
+        if (idx < MONTHS_CONFIG.length - 1) {
+          activeMonthKey = MONTHS_CONFIG[idx + 1].key;
+          selectedDateKey = activeMonthKey + "-01";
+          refreshAllViews();
+        }
+      });
+
+      document.getElementById("inline-add-todo-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("inline-todo-input");
+        const type = document.getElementById("inline-todo-type").value;
+        const text = inp.value.trim();
+        if (!text) return;
+        if (!customTodos[selectedDateKey]) customTodos[selectedDateKey] = [];
+        customTodos[selectedDateKey].push({ id: String(Date.now()), text, type });
+        inp.value = "";
+        saveStateToStorage();
+        refreshAllViews();
+        showToast("Added task");
+      });
+
+      document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+      });
+      document.getElementById("user-avatar-badge").addEventListener("click", () => openSyncModal());
+      document.getElementById("desk-owner-title").addEventListener("click", () => openSyncModal());
+      document.getElementById("sync-modal-backdrop").addEventListener("click", closeSyncModal);
+      document.getElementById("open-osce-btn").addEventListener("click", openOsceModal);
+      document.getElementById("osce-modal-backdrop").addEventListener("click", closeOsceModal);
+      document.getElementById("install-modal-backdrop").addEventListener("click", closeInstallModal);
+      document.getElementById("open-ai-assistant-btn").addEventListener("click", openAiModal);
+      document.getElementById("ai-assistant-backdrop").addEventListener("click", closeAiModal);
+      document.getElementById("deck-links-backdrop").addEventListener("click", closeDeckLinksModal);
+      document.getElementById("export-ics-btn").addEventListener("click", exportIcsCalendar);
+
+      document.getElementById("deck-links-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        document.querySelectorAll("#deck-links-inputs input").forEach(inp => {
+          const val = inp.value.trim();
+          if (val) customDeckUrls[inp.dataset.deckId] = val;
+          else delete customDeckUrls[inp.dataset.deckId];
+        });
+        saveStateToStorage();
+        refreshAllViews();
+        closeDeckLinksModal();
+        showToast("Saved direct Quizlet URLs");
+      });
+
+      document.getElementById("generate-friend-key-btn").addEventListener("click", () => {
+        const randCode = Math.random().toString(36).slice(2, 6);
+        const nameVal = (document.getElementById("signup-name-input").value || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+        document.getElementById("signup-handle-input").value = nameVal ? `${nameVal}-comlex-${randCode}` : `comlex-2027-${randCode}`;
+      });
+
+      document.getElementById("signup-name-input").addEventListener("input", (e) => {
+        const handleInput = document.getElementById("signup-handle-input");
+        if (!handleInput.dataset.touched) {
+          const clean = e.target.value.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+          handleInput.value = clean ? `${clean}-comlex-2027` : "";
+        }
+      });
+
+      document.getElementById("signup-handle-input").addEventListener("input", (e) => {
+        e.target.dataset.touched = "true";
+      });
+
+      document.querySelectorAll(".auth-mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => setAccountModalMode(btn.dataset.authMode));
+      });
+
+      document.getElementById("logout-switch-btn").addEventListener("click", () => {
+        isLoggedIn = false;
+        syncKey = "";
+        userProfile = {
+          name: "",
+          pin: "",
+          startMonth: "2027-01",
+          crunchDays: 3,
+          boardDate: "2027-06-23",
+          tactic: "content-first"
+        };
+        localStorage.removeItem(LOGGED_IN_FLAG_STORAGE);
+        localStorage.removeItem(SYNC_KEY_STORAGE);
+        applyProfileToUI();
+        setAccountModalMode("login");
+        showToast("Logged out");
+      });
+
+      document.getElementById("account-login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById("login-error-msg");
+        const submitBtn = document.getElementById("login-submit-btn");
+        errBox.classList.add("hidden");
+
+        const handle = document.getElementById("login-handle-input").value.trim().toLowerCase();
+        const enteredPin = document.getElementById("login-pin-input").value.trim();
+        if (!handle) return;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Checking...";
+
+        const existing = await fetchAccountPayload(handle);
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Log In →";
+
+        if (!existing && handle !== "jordyn-comlex-2027") {
+          errBox.textContent = `No account found for "@${handle}". Switch to "+ Create Account" to make it!`;
+          errBox.classList.remove("hidden");
+          return;
+        }
+
+        const savedPin = (existing?.userProfile?.pin || "").trim();
+        if (savedPin && savedPin !== enteredPin) {
+          errBox.textContent = "Incorrect PIN for this account. Try again.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+
+        syncKey = handle;
+        isLoggedIn = true;
+        localStorage.setItem(SYNC_KEY_STORAGE, syncKey);
+        localStorage.setItem(LOGGED_IN_FLAG_STORAGE, "true");
+
+        if (existing) {
+          userProfile = {
+            name: existing.userProfile?.name || handle.split("-")[0],
+            pin: savedPin,
+            startMonth: existing.userProfile?.startMonth || "2027-01",
+            crunchDays: Number(existing.userProfile?.crunchDays ?? 3),
+            boardDate: existing.userProfile?.boardDate || "2027-06-23",
+            tactic: existing.userProfile?.tactic || "content-first"
+          };
+          completedTasks = existing.completedTasks || {};
+          customOsces = existing.customOsces || [];
+          customTodos = existing.customTodos || {};
+          hiddenTasks = existing.hiddenTasks || {};
+          customDeckUrls = existing.customDeckUrls || {};
+          if (typeof existing.weeklyPqGoal === "number") weeklyPqGoal = existing.weeklyPqGoal;
+          if (typeof existing.hideTbdPlaceholders === "boolean") hideTbdPlaceholders = existing.hideTbdPlaceholders;
+        } else {
+          userProfile = {
+            name: "Jordyn",
+            pin: "",
+            startMonth: "2026-12",
+            crunchDays: 3,
+            boardDate: "2027-06-23",
+            tactic: "content-first"
+          };
+          completedTasks = {};
+          customOsces = [];
+          customTodos = {};
+          hiddenTasks = {};
+        }
+
+        activeMonthKey = userProfile.startMonth || "2026-12";
+        selectedDateKey = activeMonthKey + "-01";
+        applyProfileToUI();
+        saveStateToStorage(true);
+        subscribeToSyncKey(syncKey);
+        refreshAllViews();
+        closeSyncModal();
+        showToast(`Logged in as ${userProfile.name} (@${syncKey})`);
+      });
+
+      document.getElementById("account-signup-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById("signup-error-msg");
+        const submitBtn = document.getElementById("signup-submit-btn");
+        errBox.classList.add("hidden");
+
+        const name = document.getElementById("signup-name-input").value.trim();
+        const handle = document.getElementById("signup-handle-input").value.trim().toLowerCase().replace(/\s+/g, "-");
+        const pin = document.getElementById("signup-pin-input").value.trim();
+        const startMonth = document.getElementById("signup-start-month").value || "2027-01";
+        const crunchDays = Number(document.getElementById("signup-crunch-days").value ?? 3);
+        const boardDate = document.getElementById("signup-board-date").value || "2027-06-23";
+        const tactic = document.getElementById("signup-tactic-select").value || "content-first";
+
+        if (!name || !handle) return;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Creating...";
+        const existing = await fetchAccountPayload(handle);
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Create My Study Account & Start";
+
+        if (existing || handle === "jordyn-comlex-2027") {
+          errBox.textContent = `Username "@${handle}" is already taken — pick another or use the Log In tab.`;
+          errBox.classList.remove("hidden");
+          return;
+        }
+
+        syncKey = handle;
+        isLoggedIn = true;
+        userProfile = { name, pin, startMonth, crunchDays, boardDate, tactic };
+        completedTasks = {};
+        customOsces = [];
+        customTodos = {};
+        hiddenTasks = {};
+        customDeckUrls = {};
+        weeklyPqGoal = 75;
+        hideTbdPlaceholders = false;
+
+        activeMonthKey = startMonth;
+        selectedDateKey = startMonth + "-01";
+        localStorage.setItem(SYNC_KEY_STORAGE, syncKey);
+        localStorage.setItem(LOGGED_IN_FLAG_STORAGE, "true");
+        applyProfileToUI();
+        saveStateToStorage();
+        subscribeToSyncKey(syncKey);
+        refreshAllViews();
+        closeSyncModal();
+        showToast(`Created account for ${name} (@${handle})!`);
+      });
+
+      document.getElementById("sync-key-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nextKey = document.getElementById("sync-key-input").value.trim().toLowerCase() || "jordyn-comlex-2027";
+        const nextName = document.getElementById("profile-name-input").value.trim() || "Jordyn";
+        const nextPin = document.getElementById("profile-pin-input").value.trim();
+        const nextStart = document.getElementById("profile-start-month").value || "2026-12";
+        const nextCrunch = Number(document.getElementById("profile-crunch-days").value ?? 3);
+        const nextBoard = document.getElementById("profile-board-date").value || "2027-06-23";
+        const nextTactic = document.getElementById("profile-tactic-select").value || "content-first";
+
+        const keyChanged = nextKey !== syncKey;
+        syncKey = nextKey;
+        isLoggedIn = true;
+        localStorage.setItem(SYNC_KEY_STORAGE, syncKey);
+        localStorage.setItem(LOGGED_IN_FLAG_STORAGE, "true");
+        if (keyChanged) {
+          completedTasks = {};
+          customOsces = [];
+          customTodos = {};
+          hiddenTasks = {};
+          loadStateFromLocal();
+        }
+
+        userProfile = {
+          name: nextName,
+          pin: nextPin,
+          startMonth: nextStart,
+          crunchDays: nextCrunch,
+          boardDate: nextBoard,
+          tactic: nextTactic
+        };
+
+        activeMonthKey = nextStart;
+        selectedDateKey = nextStart + "-01";
+        applyProfileToUI();
+        saveStateToStorage();
+        subscribeToSyncKey(syncKey);
+        refreshAllViews();
+        closeSyncModal();
+        showToast(`Saved ${nextName} (@${syncKey})`);
+      });
+
+      document.getElementById("osce-single-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("osce-title-input").value.trim();
+        const date = document.getElementById("osce-date-input").value;
+        const time = document.getElementById("osce-time-input").value.trim();
+        const category = document.getElementById("osce-category-select").value;
+        const bufferDays = Number(document.getElementById("osce-buffer-select").value) || 0;
+        if (!title || !date) return;
+        customOsces.push({ id: String(Date.now()), title, date, time, category, bufferDays });
+        selectedDateKey = date;
+        activeMonthKey = date.slice(0, 7);
+        saveStateToStorage();
+        refreshAllViews();
+        e.target.reset();
+        closeOsceModal();
+        showToast(`Added "${title}"`);
+      });
+
+      document.getElementById("bulk-import-btn").addEventListener("click", () => {
+        const ta = document.getElementById("bulk-schedule-textarea");
+        const count = parseBulkScheduleText(ta.value);
+        if (count > 0) {
+          saveStateToStorage();
+          refreshAllViews();
+          ta.value = "";
+          closeOsceModal();
+          showToast(`Imported ${count} item(s)`);
+        }
+      });
+
+      document.getElementById("bulk-schedule-file").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const count = parseBulkScheduleText(String(reader.result || ""));
+          if (count > 0) {
+            saveStateToStorage();
+            refreshAllViews();
+            closeOsceModal();
+            showToast(`Imported ${count} item(s)`);
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("ai-assistant-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("ai-assistant-input");
+        if (input.value.trim()) {
+          runAiAssistantUpdate(input.value.trim());
+          input.value = "";
+        }
+      });
+
+      document.getElementById("weekly-pq-goal-input").addEventListener("change", (e) => {
+        weeklyPqGoal = Math.max(10, Number(e.target.value) || 75);
+        saveStateToStorage();
+        refreshAllViews();
+      });
+
+      document.getElementById("hide-tbd-osce-checkbox").addEventListener("change", (e) => {
+        hideTbdPlaceholders = e.target.checked;
+        saveStateToStorage();
+        refreshAllViews();
+      });
+
+      document.getElementById("download-app-html-btn").addEventListener("click", () => {
+        const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Jordyn_COMLEX_Desk.html";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("export-json-btn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ completedTasks, customOsces, customTodos, hiddenTasks, weeklyPqGoal }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "jordyn_comlex_backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("import-json-input").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result || "{}"));
+            completedTasks = data.completedTasks || {};
+            customOsces = data.customOsces || [];
+            customTodos = data.customTodos || {};
+            hiddenTasks = data.hiddenTasks || {};
+            saveStateToStorage();
+            refreshAllViews();
+            showToast("Restored JSON backup");
+          } catch (err) {}
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("reset-progress-btn").addEventListener("click", () => {
+        completedTasks = {};
+        hiddenTasks = {};
+        saveStateToStorage();
+        refreshAllViews();
+        showToast("Reset checkmarks & restored tasks");
+      });
+    });
+  </script>
+</body>
+</html>
